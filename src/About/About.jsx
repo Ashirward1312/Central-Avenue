@@ -1,5 +1,5 @@
-import img1 from "../Images/office.jpg";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import img1 from "../Images/office.webp";
+import { ArrowUpRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const FEATURES = [
@@ -43,7 +43,7 @@ export default function About() {
               </h2>
 
               <p className="about__para">
-                Central Avenue is Kamal Vihar's most prestigious commercial address. Thoughtfully designed for retail boutiques, food joints, premium showrooms, and corporate offices — it is the destination where top brands choose to be.
+                Central Avenue is Kamal Vihar's most prestigious commercial address. Thoughtfully designed for retail boutiques, Cafés &amp; Restaurants, premium showrooms, and corporate offices — it is the destination where top brands choose to be.
               </p>
 
               {/* Feature checklist */}
@@ -56,11 +56,19 @@ export default function About() {
                 ))}
               </ul>
 
-              {/* CTA */}
+              {/* CTA & Simple RERA Badge */}
               <div className="about__cta-wrap">
                 <Link to="/contact" className="about__cta">
                   Know More <ArrowUpRight size={14} />
                 </Link>
+
+                {/* <div className="about__rera-badge">
+                  <ShieldCheck size={18} strokeWidth={2.4} className="about__rera-icon" />
+                  <div className="about__rera-text">
+                    <span className="about__rera-label">Mahesh Ventures RERA</span>
+                    <strong className="about__rera-val">CGRERA260325A000B56</strong>
+                  </div>
+                </div> */}
               </div>
             </div>
 

@@ -1,4 +1,6 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { validateIndianPhone } from "../utils/validation";
+import CustomSelect from "../components/CustomSelect";
 import {
   Mail,
   Phone,
@@ -22,10 +24,10 @@ const CONTACT = {
   whatsappHref:
     "https://wa.me/918720001111?text=Hi%2C%20I%20want%20details%20for%20commercial%20spaces.",
   address:
-    "L.K Corporate And Logistic Park, Kurru, 3rd Floor, Near Kamal Vihar, Raipur (C.G)",
-  hours: "Mon – Sat : 9:30 AM – 6:30 PM",
+    "Central Avenue, Kamal Vihar, Sector 7B, CBD Chowk, Raipur, Chhattisgarh 492001",
+  hours: "Monday–Saturday: 9:30 AM–6:30 PM",
   mapEmbedSrc:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3540.6856654245576!2d81.693438!3d21.1961479!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a28c34ae4f42f47%3A0x4fbb8df483243127!2sL.K.%20Corporate%20And%20Logistic%20Park!5e1!3m2!1sen!2sin!4v1791179503665!5m2!1sen!2sin",
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d56650.60292679285!2d81.62569485010785!3d21.197106900000016!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a28dd0063b1d8e5%3A0x80466aaac4a8af40!2sCentral%20Avenue!5e1!3m2!1sen!2sin!4v1797924548285!5m2!1sen!2sin",
 };
 
 const SOCIALS = [
@@ -37,10 +39,11 @@ const SOCIALS = [
 export default function Contact() {
   const [form, setForm] = useState({ name: "", phone: "", email: "", interest: "Retail Shop", message: "" });
   const [status, setStatus] = useState({ type: "idle", text: "" });
+  const conversionFiredRef = useRef(false);
 
   const isValid = useMemo(() => {
     const nameOk = form.name.trim().length >= 2;
-    const phoneOk = form.phone.trim().length >= 8;
+    const phoneOk = validateIndianPhone(form.phone);
     return nameOk && phoneOk;
   }, [form]);
 
@@ -50,15 +53,68 @@ export default function Contact() {
     if (status.type !== "idle") setStatus({ type: "idle", text: "" });
   };
 
+  const fireConversion = () => {
+    if (conversionFiredRef.current) return;
+    conversionFiredRef.current = true;
+    if (typeof window !== "undefined" && typeof window.gtag === "function") {
+      window.gtag("event", "conversion", {
+        send_to: "AW-18539504715/B3tKCOS62KwdEMvIqYhF",
+        value: 1.0,
+        currency: "INR",
+      });
+    }
+  };
+
+  const openWhatsApp = (data) => {
+    const lines = [
+      "Hi! I'm interested in a commercial space at Central Avenue, Raipur.",
+      "",
+      `*Name:* ${data.name}`,
+      `*Phone:* ${data.phone}`,
+      data.email ? `*Email:* ${data.email}` : null,
+      `*Interested In:* ${data.interest}`,
+      data.message ? `*Message:* ${data.message}` : null,
+    ]
+      .filter((l) => l !== null)
+      .join("\n");
+
+    const encoded = encodeURIComponent(lines);
+    const url = `https://wa.me/918871090476?text=${encoded}`;
+    const win = window.open(url, "_blank", "noopener,noreferrer");
+    return Boolean(win);
+  };
+
   const onSubmit = (e) => {
     e.preventDefault();
-    if (!isValid) {
-      setStatus({ type: "error", text: "Please enter valid Name and Phone." });
+    if (form.name.trim().length < 2) {
+      setStatus({ type: "error", text: "Please enter a valid Full Name (at least 2 characters)." });
+      return;
+    }
+    if (!validateIndianPhone(form.phone)) {
+      setStatus({ type: "error", text: "Please enter a valid 10-digit Indian mobile number (starting with 6–9)." });
+      return;
+    }
+    if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      setStatus({ type: "error", text: "Please enter a valid Email Address or leave it blank." });
       return;
     }
 
-    setStatus({ type: "success", text: "Message received! We will contact you shortly." });
+    const snapshot = { ...form };
+
+    const opened = openWhatsApp(snapshot);
+    if (!opened) {
+      setStatus({
+        type: "error",
+        text: "WhatsApp could not open (popup was blocked by your browser). Please allow popups and try again, or use 'Chat on WhatsApp'.",
+      });
+      return;
+    }
+
+    fireConversion();
+
+    setStatus({ type: "success", text: "Opening WhatsApp… Please send the pre-filled message to connect with us!" });
     setForm({ name: "", phone: "", email: "", interest: "Retail Shop", message: "" });
+    conversionFiredRef.current = false; // reset for next submission
   };
 
   return (
@@ -69,7 +125,7 @@ export default function Contact() {
         <div className="cp__header">
           <div className="cp__kicker">
             <span className="cp__kLine" />
-            <span className="cp__kText">GET IN TOUCH</span>
+            <span className="cp__kText">ENQUIRE NOW</span>
             <span className="cp__kLine" />
           </div>
           <h2 className="cp__h2">
@@ -86,7 +142,7 @@ export default function Contact() {
           <div className="cp__infoPanel">
             <div className="cp__infoContent">
               <h3 className="cp__infoTitle">Contact Information</h3>
-              <p className="cp__infoSub">Fill up the form and our team will get back to you within 24 hours.</p>
+              <p className="cp__infoSub">Fill out the form and our team will get back to you within 24 hours.</p>
 
               <div className="cp__infoList">
                 <div className="cp__infoRow">
@@ -148,7 +204,7 @@ export default function Contact() {
 
           {/* RIGHT SIDE - FORM (LIGHT THEME) */}
           <div className="cp__formPanel">
-            <form className="cp__form" onSubmit={onSubmit}>
+            <form className="cp__form" onSubmit={onSubmit} noValidate>
               
               <div className="cp__formGrid">
                 <div className="cp__field">
@@ -187,19 +243,23 @@ export default function Contact() {
                 </div>
                 <div className="cp__field">
                   <label htmlFor="interest" className="cp__label">I am interested in</label>
-                  <select
+                  <CustomSelect
                     id="interest"
-                    name="interest"
+                    ariaLabel="I am interested in"
                     className="cp__input"
                     value={form.interest}
-                    onChange={onChange}
-                  >
-                    <option value="Retail Shop">Retail Shop</option>
-                    <option value="Office Space">Corporate Office Space</option>
-                    <option value="Food Joint">Food Joint / Restaurant</option>
-                    <option value="Gym Space">Gym / Fitness Studio</option>
-                    <option value="Salon">Premium Salon / Clinic</option>
-                  </select>
+                    onChange={(val) => {
+                      setForm((p) => ({ ...p, interest: val }));
+                      if (status.type !== "idle") setStatus({ type: "idle", text: "" });
+                    }}
+                    options={[
+                      { value: "Retail Shop", label: "Retail Shop" },
+                      { value: "Office Space", label: "Corporate Office Space" },
+                      { value: "Cafés & Restaurants", label: "Cafés & Restaurants" },
+                      { value: "Gym Space", label: "Gym / Fitness Studio" },
+                      { value: "Salon", label: "Premium Salon / Clinic" },
+                    ]}
+                  />
                 </div>
               </div>
 
@@ -227,6 +287,10 @@ export default function Contact() {
                 <span>Send Message</span>
                 <Send size={16} />
               </button>
+
+              <p className="cp__privacy">
+                Privacy Policy: Your contact details are used solely to respond to your enquiry and will never be shared with third parties.
+              </p>
 
             </form>
           </div>
@@ -464,25 +528,32 @@ export default function Contact() {
         /* --- RIGHT PANEL (FORM) --- */
         .cp__formPanel {
           flex: 1;
+          min-width: 0;
+          width: 100%;
           padding: 64px 56px;
+          box-sizing: border-box;
         }
 
         .cp__form {
           display: flex;
           flex-direction: column;
           gap: 28px;
+          width: 100%;
         }
 
         .cp__formGrid {
           display: grid;
-          grid-template-columns: 1fr 1fr;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
           gap: 24px;
+          width: 100%;
         }
 
         .cp__field {
           display: flex;
           flex-direction: column;
           gap: 10px;
+          min-width: 0;
+          width: 100%;
         }
 
         .cp__label {
@@ -492,6 +563,9 @@ export default function Contact() {
         }
 
         .cp__input {
+          width: 100%;
+          max-width: 100%;
+          box-sizing: border-box;
           padding: 16px;
           border: 1px solid var(--border);
           border-radius: 12px;
@@ -557,6 +631,13 @@ export default function Contact() {
           box-shadow: 0 16px 32px rgba(168,121,82,0.25);
         }
 
+        .cp__privacy {
+          font-size: 12px;
+          line-height: 1.6;
+          color: #64748B;
+          margin: -10px 0 0;
+        }
+
         /* --- MAP SECTION --- */
         .cp__mapSection {
           border-radius: 24px;
@@ -586,14 +667,17 @@ export default function Contact() {
           }
         }
         @media (max-width: 640px) {
+          .cp__container {
+            padding: 0 14px;
+          }
           .cp__formGrid {
             grid-template-columns: 1fr;
           }
           .cp__formPanel {
-            padding: 32px 24px;
+            padding: 28px 18px;
           }
           .cp__infoPanel {
-            padding: 32px 24px;
+            padding: 32px 20px;
           }
           .cp__mapSection {
             height: 300px;

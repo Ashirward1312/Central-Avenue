@@ -1,8 +1,9 @@
-import imgFood from "../Images/foodcourt.jpg";
-import imgTarget from "../Images/office.jpg";
-import imgParking from "../Images/parking.jpg";
-import imgMost from "../Images/hero2.jpg";
-import imgLocation from "../Images/office.jpg";
+import { Link } from "react-router-dom";
+import imgFood from "../Images/foodcourt.webp";
+import imgTarget from "../Images/office.webp";
+import imgParking from "../Images/parking.webp";
+import imgMost from "../Images/hero2.webp";
+import imgLocation from "../Images/office.webp";
 import {
   UtensilsCrossed,
   Dumbbell,
@@ -40,10 +41,10 @@ const TARGETS = [
   },
 ];
 
-/* ── Food Joint Chain Highlights ── */
+/* ── Food & Dining Highlights ── */
 const FOOD_FEATURES = [
-  "Multiple food joint chains & restaurants",
-  "Cafe & quick-service restaurant spaces",
+  "Multi-cuisine cafe & restaurant",
+  "Cafe & quick-service restaurant",
   "Dedicated outdoor dining areas",
   "High-footfall food court environment",
   "Ideal for national & regional F&B brands",
@@ -109,7 +110,7 @@ export default function Highlights() {
         ═══════════════════════════════════════════ */}
         <div className="hl__block hl__block--imageLeft">
           <div className="hl__imgWrap">
-            <img src={imgFood} alt="Food joints and dining at Central Avenue" className="hl__img" loading="lazy" />
+            <img src={imgFood} alt="Cafés & Restaurants and dining at Central Avenue" className="hl__img" loading="lazy" />
             <div className="hl__imgOverlay" />
             <div className="hl__imgChip">
               <UtensilsCrossed size={14} strokeWidth={1.5} />
@@ -125,7 +126,7 @@ export default function Highlights() {
               A Thriving <span>Food Court</span> &amp; Dining Destination
             </h2>
             <p className="hl__para">
-              Central Avenue is home to a curated selection of food joints, restaurant chains and cafes — making it one of Kamal Vihar's most sought-after dining addresses. Whether you are a QSR brand, a casual dining chain or a specialty cafe, this is where your business finds the right audience.
+              Central Avenue offers commercial spaces for a curated selection of Cafés &amp; Restaurants — making it one of Kamal Vihar's most sought-after dining addresses. Whether you are a QSR brand, a casual dining chain or a specialty cafe, this is where your business finds the right audience.
             </p>
             <ul className="hl__list">
               {FOOD_FEATURES.map((f) => (
@@ -135,9 +136,9 @@ export default function Highlights() {
                 </li>
               ))}
             </ul>
-            <a href="#contact" className="hl__cta">
+            <Link to="/contact" className="hl__cta">
               Book Your F&amp;B Space <ArrowUpRight size={15} />
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -254,12 +255,12 @@ export default function Highlights() {
             ))}
           </div>
           <div className="hl__targetCta">
-            <a href="#contact" className="hl__ctaGold">
+            <Link to="/contact" className="hl__ctaGold">
               Enquire About Your Space <ArrowUpRight size={15} />
-            </a>
-            <a href="#amenities" className="hl__ctaOutline">
+            </Link>
+            <Link to="/amenities" className="hl__ctaOutline">
               View All Amenities
-            </a>
+            </Link>
           </div>
         </div>
 

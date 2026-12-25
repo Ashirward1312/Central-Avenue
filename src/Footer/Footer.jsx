@@ -1,19 +1,12 @@
-import { FaInstagram, FaFacebookF, FaTwitter } from "react-icons/fa";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import logoImg from "../Images/Logo01.png";
 
 const NAV = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
-  // { label: "Highlights", to: "/", hash: "highlights" },
-  { label: "Amenities", to: "/", hash: "amenities" },
+  { label: "Amenities", to: "/amenities" },
   { label: "Contact", to: "/contact" },
-];
-
-const SOCIALS = [
-  { label: "Instagram", href: "https://www.instagram.com/maheshventuresrpr/", Icon: FaInstagram },
-  { label: "Facebook", href: "https://www.facebook.com/Maheshventures/", Icon: FaFacebookF },
-  { label: "Twitter", href: "https://x.com/maheshwari95189", Icon: FaTwitter },
 ];
 
 export default function Footer() {
@@ -23,17 +16,28 @@ export default function Footer() {
 
   const handleFooterHome = (e) => {
     e.preventDefault();
+
     if (location.pathname === "/") {
       const hero = document.getElementById("home");
+
       if (hero) {
         hero.scrollIntoView({ behavior: "smooth" });
       } else {
-        window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: "smooth",
+        });
       }
     } else {
       navigate("/");
+
       setTimeout(() => {
-        window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: "smooth",
+        });
       }, 50);
     }
   };
@@ -46,22 +50,36 @@ export default function Footer() {
 
     if (n.hash) {
       e.preventDefault();
+
       if (location.pathname === "/") {
         const el = document.getElementById(n.hash);
-        if (el) el.scrollIntoView({ behavior: "smooth" });
+
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        }
       } else {
         navigate("/");
+
         setTimeout(() => {
           const el = document.getElementById(n.hash);
-          if (el) el.scrollIntoView({ behavior: "smooth" });
+
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth" });
+          }
         }, 80);
       }
+
       return;
     }
 
     if (location.pathname === n.to) {
       e.preventDefault();
-      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "smooth",
+      });
     }
   };
 
@@ -72,43 +90,32 @@ export default function Footer() {
         {/* TOP ROW */}
         <div className="ft__top">
 
-          {/* Logo */}
+          {/* Logo and Description */}
           <div className="ft__brand">
-            <Link to="/" onClick={handleFooterHome} className="ft__logo">
-              <div className="ft__logoMark">
-                <div className="ft__bar ft__bar--a" />
-                <div className="ft__bar ft__bar--b" />
-                <div className="ft__bar ft__bar--c" />
-              </div>
-              <div className="ft__logoText">
-                <div className="ft__logoName">Central</div>
-                <div className="ft__logoSub">Avenue</div>
-              </div>
+            <Link
+              to="/"
+              onClick={handleFooterHome}
+              className="ft__logo"
+            >
+              <img
+                src={logoImg}
+                alt="Central Avenue"
+                style={{ height: "52px", width: "auto", objectFit: "contain", display: "block" }}
+              />
             </Link>
+
             <p className="ft__tagline">
-              A premium commercial destination in Kamal Vihar, Raipur — home to food joints, gyms, salons, retail shops and corporate offices. Possession ready.
+              A premium commercial destination in Kamal Vihar,
+              Raipur — offering commercial spaces for cafés &amp;
+              restaurants, gyms, salons, retail shops and corporate
+              offices. Possession ready.
             </p>
-            {/* Socials */}
-            <div className="ft__socials">
-              {SOCIALS.map(({ label, href, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  className="ft__socialBtn"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={label}
-                  title={label}
-                >
-                  <Icon size={15} />
-                </a>
-              ))}
-            </div>
           </div>
 
           {/* Quick Links */}
           <div className="ft__col">
             <div className="ft__colTitle">Quick Links</div>
+
             <nav className="ft__nav">
               {NAV.map((n) => (
                 <Link
@@ -126,25 +133,103 @@ export default function Footer() {
           {/* Contact */}
           <div className="ft__col">
             <div className="ft__colTitle">Contact Us</div>
+
             <div className="ft__contact">
+
+              {/* Email */}
               <div className="ft__contactRow">
-                <Mail size={14} strokeWidth={1.6} className="ft__contactIco" style={{ flexShrink: 0, marginTop: "4px" }} />
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                  <a href="mailto:mventures011@gmail.com" className="ft__contactLink">mventures011@gmail.com</a>
-                  <a href="mailto:Centralavenue637@gmail.com" className="ft__contactLink">Centralavenue637@gmail.com</a>
+                <Mail
+                  size={14}
+                  strokeWidth={1.6}
+                  className="ft__contactIco"
+                  style={{
+                    flexShrink: 0,
+                    marginTop: "4px",
+                  }}
+                />
+
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "4px",
+                  }}
+                >
+                  <a
+                    href="mailto:mventures011@gmail.com"
+                    className="ft__contactLink"
+                  >
+                    mventures011@gmail.com
+                  </a>
+
+                  <a
+                    href="mailto:Centralavenue637@gmail.com"
+                    className="ft__contactLink"
+                  >
+                    Centralavenue637@gmail.com
+                  </a>
                 </div>
               </div>
+
+              {/* Phone */}
               <div className="ft__contactRow">
-                <Phone size={14} strokeWidth={1.6} className="ft__contactIco" style={{ flexShrink: 0, marginTop: "4px" }} />
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                  <a href="tel:+917777889762" className="ft__contactLink">+91 77778 89762</a>
-                  <a href="tel:+918720001111" className="ft__contactLink">+91 87200 01111</a>
+                <Phone
+                  size={14}
+                  strokeWidth={1.6}
+                  className="ft__contactIco"
+                  style={{
+                    flexShrink: 0,
+                    marginTop: "4px",
+                  }}
+                />
+
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "4px",
+                  }}
+                >
+                  <a
+                    href="tel:+917777889762"
+                    className="ft__contactLink"
+                  >
+                    +91 77778 89762
+                  </a>
+
+                  <a
+                    href="tel:+918720001111"
+                    className="ft__contactLink"
+                  >
+                    +91 87200 01111
+                  </a>
                 </div>
               </div>
-              <a href="https://maps.google.com/?q=L.K+Corporate+And+Logistic+Park,+Kurru,+3rd+Floor,+Near+Kamal+Vihar,+Raipur" target="_blank" rel="noreferrer" className="ft__contactRow ft__contactLink" style={{ textDecoration: 'none' }}>
-                <MapPin size={14} strokeWidth={1.6} className="ft__contactIco" style={{ flexShrink: 0, marginTop: "2px" }} />
-                <span>L.K Corporate And Logistic Park, Kurru, 3rd Floor, Near Kamal Vihar, Raipur (C.G)</span>
+
+              {/* Address */}
+              <a
+                href="https://maps.google.com/?q=Central+Avenue,+Kamal+Vihar,+Sector+7B,+CBD+Chowk,+Raipur,+Chhattisgarh+492001"
+                target="_blank"
+                rel="noreferrer"
+                className="ft__contactRow ft__contactLink"
+                style={{ textDecoration: "none" }}
+              >
+                <MapPin
+                  size={14}
+                  strokeWidth={1.6}
+                  className="ft__contactIco"
+                  style={{
+                    flexShrink: 0,
+                    marginTop: "2px",
+                  }}
+                />
+
+                <span>
+                  Central Avenue, Kamal Vihar, Sector 7B, CBD Chowk,
+                  Raipur, Chhattisgarh 492001
+                </span>
               </a>
+
             </div>
           </div>
 
@@ -155,12 +240,16 @@ export default function Footer() {
 
         {/* BOTTOM ROW */}
         <div className="ft__bottom">
+
+          {/* Copyright & RERA */}
           <span className="ft__copy">
             © {year} Central Avenue. All rights reserved.
           </span>
 
+          {/* Developer Credit */}
           <span className="ft__copy ft__copy--right">
             Designed &amp; Developed With Care By{" "}
+
             <a
               href="https://spadvertising.in/"
               target="_blank"
@@ -171,13 +260,19 @@ export default function Footer() {
                 fontWeight: "600",
                 transition: "color 0.3s ease",
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "#C9A46D")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "inherit")}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.color = "#C9A46D";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.color = "inherit";
+              }}
             >
               SP Advertising
             </a>
           </span>
+
         </div>
+
       </div>
 
       <style>{`
@@ -355,6 +450,29 @@ export default function Footer() {
           margin: 40px 0 20px;
           height: 1px;
           background: rgba(255,255,255,0.08);
+        }
+
+        /* RERA BADGE & STRIP */
+        .ft__reraBadge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: rgba(201,164,92,0.12);
+          border: 1px solid rgba(201,164,92,0.28);
+          padding: 5px 10px;
+          border-radius: 6px;
+          font-family: 'Poppins', sans-serif;
+          font-size: 11.5px;
+          width: fit-content;
+        }
+        .ft__reraLabel {
+          color: rgba(255,255,255,0.7);
+          font-weight: 500;
+        }
+        .ft__reraVal {
+          color: #F5D38A;
+          font-weight: 700;
+          letter-spacing: 0.04em;
         }
 
         /* BOTTOM */

@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import imgBlock from "../Images/block1.JPG";
 import { BLOCKS_DATA } from "../data/blocksData";
+import { validateIndianPhone } from "../utils/validation";
+import CustomSelect from "../components/CustomSelect";
 import {
   Building2,
   Layers,
@@ -11,6 +12,7 @@ import {
   Phone,
   MessageCircle,
   CheckCircle2,
+  AlertCircle,
   ShieldCheck,
   Send,
   ChevronRight,
@@ -34,21 +36,47 @@ export default function BlockDetail() {
     phone: "",
     email: "",
     unitType: "Retail Shop",
+    floor: "Any Floor",
+    area: "Flexible / Any Size",
+    siteVisit: "Yes, Schedule a Site Visit",
     message: "",
   });
+  const [formError, setFormError] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [activeFloorIndex, setActiveFloorIndex] = useState(0);
 
   useEffect(() => {
     setForm((prev) => ({ ...prev }));
+    setFormError("");
     setSubmitted(false);
     setActiveFloorIndex(0);
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [currentBlockId]);
+
+    document.title = `${block.name} — Central Avenue | ${block.totalUnits} Commercial Units, Kamal Vihar, Raipur`;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) {
+      descEl.setAttribute(
+        "content",
+        `${block.name} at Central Avenue, Kamal Vihar, Raipur — ${block.tagline} (${block.levels}, Plot Area ${block.plotArea}, CG RERA: ${block.rera}).`
+      );
+    }
+  }, [currentBlockId, block]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.phone.trim()) return;
+    if (form.name.trim().length < 2) {
+      setFormError("Please enter a valid Full Name (at least 2 characters).");
+      return;
+    }
+    if (!validateIndianPhone(form.phone)) {
+      setFormError("Please enter a valid 10-digit Indian mobile number (starting with 6–9).");
+      return;
+    }
+    if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      setFormError("Please enter a valid Email Address or leave it blank.");
+      return;
+    }
+    setFormError("");
     setSubmitted(true);
   };
 
@@ -81,7 +109,7 @@ export default function BlockDetail() {
                   title={`RERA: ${block.rera}`}
                 >
                   <ShieldCheck size={15} aria-hidden="true" />
-                  <span>RERA: {block.rera}</span>
+                  <span>CG RERA: <strong style={{ fontWeight: 800, color: '#F5D38A', letterSpacing: '0.04em' }}>{block.rera}</strong></span>
                 </div>
 
                 {/* Heading */}
@@ -197,7 +225,7 @@ export default function BlockDetail() {
                 <div className="bd-hero__img-card">
 
                   <img
-                    src={imgBlock}
+                    src={block.image}
                     alt={`${block.name} at Central Avenue, Kamal Vihar, Raipur`}
                     className="bd-hero__img"
                     fetchPriority="high"
@@ -275,18 +303,21 @@ export default function BlockDetail() {
             <div className="bd-specs-card">
               <div className="bd-specs-card__head">
                 <h3>{block.name} — Core Specifications</h3>
-                <span className="bd-tag-gold">RERA Approved</span>
+                <span className="bd-tag-gold" style={{ fontWeight: 700 }}>CG RERA Approved</span>
               </div>
               <div className="bd-specs-card__body">
                 {[
-                  { label: "RERA Registration", value: block.rera, gold: true },
-                  { label: "Plot Area", value: block.plotArea },
-                  { label: "Floor Configuration", value: block.levels },
-                  { label: "Total Commercial Units", value: `${block.totalUnits} Units` },
-                  { label: "Units Per Floor", value: block.unitsPerFloor },
-                  { label: "Shop Dimensions", value: block.shopSize },
-                  { label: "Store / Layout Size", value: block.storeSize },
-                  { label: "Core Infrastructure", value: block.core },
+                  { label: block.developerLabel || "Developer", value: block.developer },
+                  { label: "CG RERA Registration", value: block.rera, gold: true },
+                  { label: "Total Plot Area", value: block.plotArea },
+                  { label: "Total Units", value: `${block.totalUnits} (${block.shops} Shops · ${block.commercialStores} Stores)` },
+                  { label: "Available Floors", value: block.availableFloors },
+                  { label: "Total Levels & Lifts", value: `${block.levelsCount} Levels · ${block.liftCount} ${block.liftCount === 1 ? "Lift" : "Lifts"}` },
+                  { label: "Site Plan Roads", value: block.roads.join(" & ") },
+                  ...block.unitSizes.map((u) => ({
+                    label: `Plan Size — ${u.type}`,
+                    value: u.dimensions,
+                  })),
                 ].map(({ label, value, gold }) => (
                   <div key={label} className="bd-spec-row">
                     <span className="bd-spec-label">{label}</span>
@@ -482,8 +513,8 @@ export default function BlockDetail() {
                 <div className="bd-meta-item">
                   <Award size={17} className="bd-meta-item__icon" />
                   <div>
-                    <div className="bd-meta-item__label">RERA Registration</div>
-                    <div className="bd-meta-item__value">{block.rera}</div>
+                    <div className="bd-meta-item__label">CG RERA Registration</div>
+                    <div className="bd-meta-item__value" style={{ fontWeight: 700, color: '#C9A46D' }}>{block.rera}</div>
                   </div>
                 </div>
               </div>
@@ -519,7 +550,7 @@ export default function BlockDetail() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="bd-form">
+                <form onSubmit={handleSubmit} className="bd-form" noValidate>
                   <div className="bd-form__head">
                     <h3>Request Unit Pricing &amp; Details</h3>
                     <p>Complete this form and our team will respond within 2 hours.</p>
@@ -531,18 +562,68 @@ export default function BlockDetail() {
                       <input type="text" value={block.name} disabled className="bd-input bd-input--disabled" />
                     </div>
                     <div className="bd-field">
-                      <label>Space Requirement</label>
-                      <select
-                        value={form.unitType}
-                        onChange={(e) => setForm({ ...form, unitType: e.target.value })}
+                      <label>Requirement *</label>
+                      <CustomSelect
+                        ariaLabel="Requirement"
                         className="bd-input"
-                      >
-                        <option>Retail Shop</option>
-                        <option>Corporate Office</option>
-                        <option>Food Joint / Restaurant</option>
-                        <option>Gym / Fitness Studio</option>
-                        <option>Salon / Clinic</option>
-                      </select>
+                        value={form.unitType}
+                        onChange={(val) => setForm({ ...form, unitType: val })}
+                        options={[
+                          "Retail Shop",
+                          "Corporate Office",
+                          "Cafés & Restaurants",
+                          "Gym / Fitness Studio",
+                          "Salon / Clinic",
+                          "Showroom / Anchor Store",
+                        ]}
+                      />
+                    </div>
+                    <div className="bd-field">
+                      <label>Preferred Floor</label>
+                      <CustomSelect
+                        ariaLabel="Preferred Floor"
+                        className="bd-input"
+                        value={form.floor}
+                        onChange={(val) => setForm({ ...form, floor: val })}
+                        options={[
+                          "Any Floor",
+                          "Ground Floor",
+                          "First Floor",
+                          "Second Floor",
+                          "Third Floor",
+                          "Top Floor",
+                        ]}
+                      />
+                    </div>
+                    <div className="bd-field">
+                      <label>Required Area</label>
+                      <CustomSelect
+                        ariaLabel="Required Area"
+                        className="bd-input"
+                        value={form.area}
+                        onChange={(val) => setForm({ ...form, area: val })}
+                        options={[
+                          "Flexible / Any Size",
+                          "Under 500 sq. ft.",
+                          "500 – 1,000 sq. ft.",
+                          "1,000 – 2,500 sq. ft.",
+                          "2,500+ sq. ft.",
+                        ]}
+                      />
+                    </div>
+                    <div className="bd-field">
+                      <label>Site Visit</label>
+                      <CustomSelect
+                        ariaLabel="Site Visit"
+                        className="bd-input"
+                        value={form.siteVisit}
+                        onChange={(val) => setForm({ ...form, siteVisit: val })}
+                        options={[
+                          "Yes, Schedule a Site Visit",
+                          "No, Share Details First",
+                          "Virtual Tour / Call Back",
+                        ]}
+                      />
                     </div>
                     <div className="bd-field">
                       <label>Full Name *</label>
@@ -551,7 +632,10 @@ export default function BlockDetail() {
                         required
                         placeholder="Enter your full name"
                         value={form.name}
-                        onChange={(e) => setForm({ ...form, name: e.target.value })}
+                        onChange={(e) => {
+                          setFormError("");
+                          setForm({ ...form, name: e.target.value });
+                        }}
                         className="bd-input"
                       />
                     </div>
@@ -562,7 +646,10 @@ export default function BlockDetail() {
                         required
                         placeholder="+91 XXXXX XXXXX"
                         value={form.phone}
-                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                        onChange={(e) => {
+                          setFormError("");
+                          setForm({ ...form, phone: e.target.value });
+                        }}
                         className="bd-input"
                       />
                     </div>
@@ -580,7 +667,7 @@ export default function BlockDetail() {
                       <label>Message (Optional)</label>
                       <textarea
                         rows={3}
-                        placeholder="Preferred floor, corner unit, budget range..."
+                        placeholder="Corner unit preference, budget range, timeline..."
                         value={form.message}
                         onChange={(e) => setForm({ ...form, message: e.target.value })}
                         className="bd-input bd-textarea"
@@ -588,10 +675,21 @@ export default function BlockDetail() {
                     </div>
                   </div>
 
+                  {formError && (
+                    <div className="bd-error">
+                      <AlertCircle size={16} />
+                      <span>{formError}</span>
+                    </div>
+                  )}
+
                   <button type="submit" className="bd-submit-btn">
                     <Send size={15} />
                     <span>Submit Inquiry</span>
                   </button>
+
+                  <p className="bd-privacy">
+                    Privacy Policy: Your contact details are used solely to respond to your enquiry and will never be shared with third parties.
+                  </p>
                 </form>
               )}
             </div>

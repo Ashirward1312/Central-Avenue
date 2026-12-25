@@ -35,12 +35,14 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   font-family: var(--font-body);
   background: var(--charcoal);
   color: var(--ivory);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -380,6 +382,31 @@ img {
   background: var(--bronze-mid);
 }
 
+.ca-btn-brochure {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--bronze-mid);
+  background: rgba(201, 164, 92, 0.1);
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  padding: 11px 16px;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.ca-btn-brochure:hover {
+  background: var(--bronze-mid);
+  color: var(--charcoal);
+  border-color: var(--bronze-mid);
+}
+
 /* Mobile menu btn */
 .ca-hamburger {
   display: none;
@@ -387,16 +414,35 @@ img {
   border: none;
   cursor: pointer;
   color: var(--ivory);
-  padding: 4px;
+  padding: 6px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 205;
 }
 
 /* Mobile menu */
 .ca-mobile-menu {
-  background: rgba(23, 23, 23, 0.97);
+  position: fixed;
+  top: 76px;
+  left: 0;
+  right: 0;
+  max-height: calc(100vh - 76px);
+  overflow-y: auto;
+  z-index: 199;
+  background: rgba(18, 18, 18, 0.98);
   backdrop-filter: blur(20px);
-  border-top: 1px solid rgba(168, 121, 82, 0.2);
-  padding: 1.25rem var(--px) 1.75rem;
-  animation: slideDown 0.3s ease forwards;
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(168, 121, 82, 0.25);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+  padding: 1rem var(--px) 1.75rem;
+  animation: slideDown 0.25s ease forwards;
+}
+
+.ca-header.scrolled .ca-mobile-menu {
+  top: 64px;
+  max-height: calc(100vh - 64px);
 }
 
 .ca-mobile-menu__link {
@@ -503,11 +549,16 @@ img {
 }
 
 @media (max-width: 860px) {
+  .ca-header__inner {
+    gap: 1rem;
+  }
+
   .ca-nav {
     display: none;
   }
 
-  .ca-btn-primary.desktop-only {
+  .ca-btn-primary.desktop-only,
+  .ca-btn-brochure.desktop-only {
     display: none;
   }
 
@@ -620,6 +671,10 @@ img {
 
 .about__cta-wrap {
   margin-top: 2.25rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
 }
 
 .about__cta {
@@ -781,6 +836,48 @@ img {
   .about__stat:nth-child(2) {
     border-right: none;
   }
+}
+
+/* About simple RERA badge (high contrast for ivory background) */
+.about__rera-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #FFFFFF;
+  border: 1.5px solid #C9A45C;
+  padding: 8px 16px;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.about__rera-icon {
+  color: #A87952;
+  flex-shrink: 0;
+}
+
+.about__rera-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.about__rera-label {
+  font-family: var(--font-head);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8C6239;
+}
+
+.about__rera-val {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #171717;
+  letter-spacing: 0.05em;
+  margin-top: 2px;
 }
 
 /* ====================================================

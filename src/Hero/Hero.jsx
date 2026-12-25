@@ -1,5 +1,5 @@
 import "./Hero.css";
-import img1 from "../Images/hero7.png";
+import img1 from "../Images/hero7.webp";
 
 import {
   ShoppingBag,

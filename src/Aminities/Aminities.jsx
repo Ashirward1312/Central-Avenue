@@ -1,8 +1,9 @@
 import { useState } from "react";
-import imgBuilding from "../Images/hero2.jpg";
-import imgParking  from "../Images/parking.jpg";
-import imgFood     from "../Images/foodcourt.jpg";
-import imgTarget   from "../Images/office.jpg";
+import { Link } from "react-router-dom";
+import imgBuilding from "../Images/hero2.webp";
+import imgParking  from "../Images/parking.webp";
+import imgFood     from "../Images/foodcourt.webp";
+import imgTarget   from "../Images/office.webp";
 
 import {
   ShieldCheck,
@@ -44,7 +45,7 @@ const TABS = [
       {
         Icon: Camera,
         title: "24 / 7 CCTV Surveillance",
-        text: "High-definition cameras cover all common areas, entry & exit points and parking zones without any blind spots.",
+        text: "High-definition cameras cover all common areas, entry & exit points and parking zones.",
       },
       {
         Icon: ShieldCheck,
@@ -103,9 +104,9 @@ const TABS = [
       },
     ],
     extras: [
-      "Drop-off & pick-up zones",
-      "Separate staff & visitor parking",
-      "24-hour access during business hours",
+      "Serves all 04 Blocks & 159 Units",
+      "75m, 12m & 7.5m wide approach roads",
+      "Drop-off, pick-up & 24-hour business access",
     ],
   },
   {
@@ -114,12 +115,12 @@ const TABS = [
     subLabel: "Restaurant & café hub",
     Icon: UtensilsCrossed,
     image: imgFood,
-    imageAlt: "Food joints and dining at Central Avenue",
+    imageAlt: "Cafés & Restaurants and dining at Central Avenue",
     accentColor: "#F59E0B",   /* amber tint for food */
     title: "Food & Dining Hub",
     tagline: "The Most Delicious Destination in Kamal Vihar.",
     intro:
-      "Central Avenue houses a vibrant selection of food joints, restaurant chains and cafés — making it the go-to dining hub for residents, office-goers and shoppers across Kamal Vihar and beyond.",
+      "Central Avenue houses a vibrant selection of Cafés & Restaurants — making it the go-to dining hub for residents, office-goers and shoppers across Kamal Vihar and beyond.",
     features: [
       {
         Icon: UtensilsCrossed,
@@ -217,6 +218,22 @@ export default function Amenities() {
           </p>
         </div>
 
+        {/* ── PROJECT & BUILDING PLAN SUMMARY STRIP ── */}
+        <div className="am__planStrip">
+          {[
+            { num: "04 BLOCKS", sub: "FOUR SEPARATE RERA REGISTRATIONS" },
+            { num: "05 LEVELS", sub: "EVERY BLOCK LOWER GROUND TO ROOFTOP" },
+            { num: "159 UNITS", sub: "ACROSS THE FOUR BUILDING PLANS" },
+            { num: "2,202 SQ. METER", sub: "COMBINED PLOT AREA AS PER BUILDING PLANS" },
+            { num: "7,470 SQ. METER", sub: "COMBINED BUILT-UP AREA AS PER BUILDING PLAN" },
+          ].map((stat) => (
+            <div key={stat.num} className="am__planCard">
+              <div className="am__planNum">{stat.num}</div>
+              <div className="am__planSub">{stat.sub}</div>
+            </div>
+          ))}
+        </div>
+
         {/* ── TAB SELECTOR BAR ── */}
         <div className="am__tabBar" role="tablist" aria-label="Amenity categories">
           {TABS.map(({ id, label, subLabel, Icon }) => {
@@ -307,16 +324,16 @@ export default function Amenities() {
             <div className="am__bandLeft">
               <div className="am__bandSup">PLAN YOUR SPACE</div>
               <div className="am__bandTitle">
-                Ready to find your perfect unit at{" "}
+                Looking for the Right Commercial Space at{" "}
                 <span>Central Avenue?</span>
               </div>
               <div className="am__bandSub">
-                Share your requirement — Shop / Showroom / Office / Gym / Salon / Restaurant — and we will send you availability &amp; pricing immediately.
+                Share your requirement — Shop / Showroom / Office / Gym / Salon / Restaurant — and we will send you current availability &amp; pricing.
               </div>
             </div>
-            <a href="#contact" className="am__bandBtn">
-              GET IN TOUCH &nbsp;→
-            </a>
+            <Link to="/contact" className="am__bandBtn">
+              ENQUIRE NOW &nbsp;→
+            </Link>
           </div>
         </div>
 
@@ -749,22 +766,60 @@ export default function Amenities() {
         }
         .am__bandBtn:hover { transform: translateY(-2px); box-shadow: 0 18px 36px rgba(143,97,59,0.34); }
 
+        /* ── PROJECT & BUILDING PLAN SUMMARY STRIP ── */
+        .am__planStrip {
+          display: grid;
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: 14px;
+        }
+        .am__planCard {
+          background: var(--navy);
+          border: 1px solid rgba(201,164,92,0.28);
+          border-radius: 14px;
+          padding: 18px 14px;
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          gap: 6px;
+          box-shadow: 0 10px 26px rgba(13,21,32,0.08);
+        }
+        .am__planNum {
+          font-family: 'Poppins', sans-serif;
+          font-size: 16px;
+          font-weight: 800;
+          letter-spacing: 0.06em;
+          color: var(--goldL);
+        }
+        .am__planSub {
+          font-family: 'Poppins', sans-serif;
+          font-size: 10px;
+          font-weight: 600;
+          letter-spacing: 0.08em;
+          line-height: 1.45;
+          color: rgba(255,255,255,0.78);
+        }
+
         /* ── RESPONSIVE ── */
         @media (max-width: 1100px) {
           .am__tabBar { grid-template-columns: repeat(2, 1fr); }
+          .am__planStrip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         }
         @media (max-width: 860px) {
           .am__panel { grid-template-columns: 1fr; }
           .am__panelImg { aspect-ratio: 16/9; min-height: 280px; }
           .am__panelImgEl { height: 100%; }
           .am__tabBar { grid-template-columns: repeat(2, 1fr); }
+          .am__planStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 600px) {
-          .am { padding: 110px 0 70px; }
+          .am { padding: 110px 0 70px; overflow-x: clip; }
+          .am__planStrip { grid-template-columns: 1fr; }
+          .am__panelBody { padding: 22px 18px; min-width: 0; }
           .am__featGrid { grid-template-columns: 1fr; }
           .am__tabBar { grid-template-columns: 1fr; }
           .am__tabBtnSub { display: none; }
-          .am__bandInner { flex-direction: column; align-items: flex-start; }
+          .am__bandInner { flex-direction: column; align-items: flex-start; padding: 24px 20px; }
         }
       `}</style>
     </section>
