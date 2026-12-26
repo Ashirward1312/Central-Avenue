@@ -1,4 +1,5 @@
 import { Mail, Phone, MapPin } from "lucide-react";
+import { FaWhatsapp, FaInstagram } from "react-icons/fa";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import logoImg from "../Images/Logo01.png";
 
@@ -110,6 +111,29 @@ export default function Footer() {
               restaurants, gyms, salons, retail shops and corporate
               offices. Possession ready.
             </p>
+
+            <div className="ft__socials">
+              <a
+                href="https://wa.me/918871090476?text=Hi%2C%20I%20want%20details%20for%20commercial%20spaces%20at%20Central%20Avenue."
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                title="Chat on WhatsApp"
+                className="ft__socialBtn"
+              >
+                <FaWhatsapp size={17} />
+              </a>
+              <a
+                href="https://www.instagram.com/centralavenue.raipur?knvt=Y2c1ZnZza3o5c3o4"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                title="Follow on Instagram"
+                className="ft__socialBtn"
+              >
+                <FaInstagram size={17} />
+              </a>
+            </div>
           </div>
 
           {/* Quick Links */}

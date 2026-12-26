@@ -7,6 +7,7 @@ import FAQ from "./FAQ/FAQ";
 import Amenities from "./Aminities/Aminities";
 import Contact from "./Contact/Contact";
 import Footer from "./Footer/Footer";
+import FloatingSocials from "./components/FloatingSocials";
 import BlockDetail from "./BlockDetail/BlockDetail";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
@@ -86,6 +87,7 @@ function App() {
         <Route path="/block/:id" element={<BlockDetail />} />
       </Routes>
       <Footer />
+      <FloatingSocials />
     </BrowserRouter>
   );
 }
