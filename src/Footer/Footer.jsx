@@ -1,5 +1,5 @@
-import { Mail, Phone, MapPin } from "lucide-react";
-import { FaWhatsapp, FaInstagram } from "react-icons/fa";
+import { Mail, MapPin } from "lucide-react";
+import { FaInstagram } from "react-icons/fa";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import logoImg from "../Images/Logo01.png";
 
@@ -114,16 +114,6 @@ export default function Footer() {
 
             <div className="ft__socials">
               <a
-                href="https://wa.me/918871090476?text=Hi%2C%20I%20want%20details%20for%20commercial%20spaces%20at%20Central%20Avenue."
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                title="Chat on WhatsApp"
-                className="ft__socialBtn"
-              >
-                <FaWhatsapp size={17} />
-              </a>
-              <a
                 href="https://www.instagram.com/centralavenue.raipur?knvt=Y2c1ZnZza3o5c3o4"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -180,52 +170,10 @@ export default function Footer() {
                   }}
                 >
                   <a
-                    href="mailto:mventures011@gmail.com"
-                    className="ft__contactLink"
-                  >
-                    mventures011@gmail.com
-                  </a>
-
-                  <a
                     href="mailto:Centralavenue637@gmail.com"
                     className="ft__contactLink"
                   >
                     Centralavenue637@gmail.com
-                  </a>
-                </div>
-              </div>
-
-              {/* Phone */}
-              <div className="ft__contactRow">
-                <Phone
-                  size={14}
-                  strokeWidth={1.6}
-                  className="ft__contactIco"
-                  style={{
-                    flexShrink: 0,
-                    marginTop: "4px",
-                  }}
-                />
-
-                <div
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "4px",
-                  }}
-                >
-                  <a
-                    href="tel:+917777889762"
-                    className="ft__contactLink"
-                  >
-                    +91 77778 89762
-                  </a>
-
-                  <a
-                    href="tel:+918720001111"
-                    className="ft__contactLink"
-                  >
-                    +91 87200 01111
                   </a>
                 </div>
               </div>

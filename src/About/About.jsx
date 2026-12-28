@@ -56,19 +56,11 @@ export default function About() {
                 ))}
               </ul>
 
-              {/* CTA & Simple RERA Badge */}
+              {/* CTA */}
               <div className="about__cta-wrap">
                 <Link to="/contact" className="about__cta">
                   Know More <ArrowUpRight size={14} />
                 </Link>
-
-                {/* <div className="about__rera-badge">
-                  <ShieldCheck size={18} strokeWidth={2.4} className="about__rera-icon" />
-                  <div className="about__rera-text">
-                    <span className="about__rera-label">Mahesh Ventures RERA</span>
-                    <strong className="about__rera-val">CGRERA260325A000B56</strong>
-                  </div>
-                </div> */}
               </div>
             </div>
 

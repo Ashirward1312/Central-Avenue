@@ -15,26 +15,13 @@ import {
 import { FaInstagram, FaFacebookF, FaTwitter } from "react-icons/fa";
 
 const CONTACT = {
-  email1: "mventures011@gmail.com",
-  email2: "Centralavenue637@gmail.com",
-  phoneText1: "+91 77778 89762",
-  phoneText2: "+91 87200 01111",
-  phoneHref1: "+917777889762",
-  phoneHref2: "+918720001111",
-  whatsappHref:
-    "https://wa.me/918720001111?text=Hi%2C%20I%20want%20details%20for%20commercial%20spaces.",
+  email: "Centralavenue637@gmail.com",
   address:
     "Central Avenue, Kamal Vihar, Sector 7B, CBD Chowk, Raipur, Chhattisgarh 492001",
   hours: "Monday–Saturday: 9:30 AM–6:30 PM",
   mapEmbedSrc:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d56650.60292679285!2d81.62569485010785!3d21.197106900000016!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a28dd0063b1d8e5%3A0x80466aaac4a8af40!2sCentral%20Avenue!5e1!3m2!1sen!2sin!4v1797924548285!5m2!1sen!2sin",
 };
-
-const SOCIALS = [
-  { label: "Instagram", href: "https://www.instagram.com/maheshventuresrpr/", Icon: FaInstagram },
-  { label: "Facebook", href: "https://www.facebook.com/Maheshventures/", Icon: FaFacebookF },
-  { label: "Twitter", href: "https://x.com/maheshwari95189", Icon: FaTwitter },
-];
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", phone: "", email: "", interest: "Retail Shop", message: "" });
@@ -65,25 +52,6 @@ export default function Contact() {
     }
   };
 
-  const openWhatsApp = (data) => {
-    const lines = [
-      "Hi! I'm interested in a commercial space at Central Avenue, Raipur.",
-      "",
-      `*Name:* ${data.name}`,
-      `*Phone:* ${data.phone}`,
-      data.email ? `*Email:* ${data.email}` : null,
-      `*Interested In:* ${data.interest}`,
-      data.message ? `*Message:* ${data.message}` : null,
-    ]
-      .filter((l) => l !== null)
-      .join("\n");
-
-    const encoded = encodeURIComponent(lines);
-    const url = `https://wa.me/918871090476?text=${encoded}`;
-    const win = window.open(url, "_blank", "noopener,noreferrer");
-    return Boolean(win);
-  };
-
   const onSubmit = (e) => {
     e.preventDefault();
     if (form.name.trim().length < 2) {
@@ -99,20 +67,9 @@ export default function Contact() {
       return;
     }
 
-    const snapshot = { ...form };
-
-    const opened = openWhatsApp(snapshot);
-    if (!opened) {
-      setStatus({
-        type: "error",
-        text: "WhatsApp could not open (popup was blocked by your browser). Please allow popups and try again, or use 'Chat on WhatsApp'.",
-      });
-      return;
-    }
-
     fireConversion();
 
-    setStatus({ type: "success", text: "Opening WhatsApp… Please send the pre-filled message to connect with us!" });
+    setStatus({ type: "success", text: "Message received! Our team will contact you shortly." });
     setForm({ name: "", phone: "", email: "", interest: "Retail Shop", message: "" });
     conversionFiredRef.current = false; // reset for next submission
   };
@@ -146,20 +103,10 @@ export default function Contact() {
 
               <div className="cp__infoList">
                 <div className="cp__infoRow">
-                  <Phone className="cp__infoIco" size={20} />
-                  <div className="cp__infoTextWrap">
-                    <span className="cp__infoLabel">Phone</span>
-                    <a href={`tel:${CONTACT.phoneHref1}`} className="cp__infoLink">{CONTACT.phoneText1}</a>
-                    <a href={`tel:${CONTACT.phoneHref2}`} className="cp__infoLink">{CONTACT.phoneText2}</a>
-                  </div>
-                </div>
-
-                <div className="cp__infoRow">
                   <Mail className="cp__infoIco" size={20} />
                   <div className="cp__infoTextWrap">
                     <span className="cp__infoLabel">Email</span>
-                    <a href={`mailto:${CONTACT.email1}`} className="cp__infoLink">{CONTACT.email1}</a>
-                    <a href={`mailto:${CONTACT.email2}`} className="cp__infoLink">{CONTACT.email2}</a>
+                    <a href={`mailto:${CONTACT.email}`} className="cp__infoLink">{CONTACT.email}</a>
                   </div>
                 </div>
 
@@ -179,22 +126,6 @@ export default function Contact() {
                   </div>
                 </div>
               </div>
-            </div>
-
-            {/* Socials & WhatsApp at bottom */}
-            <div className="cp__infoFooter">
-              <div className="cp__socials">
-                {SOCIALS.map(({ label, href, Icon }) => (
-                  <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="cp__socialBtn">
-                    <Icon size={18} />
-                  </a>
-                ))}
-              </div>
-              
-              <a href={CONTACT.whatsappHref} target="_blank" rel="noreferrer" className="cp__waBtn">
-                <MessageCircle size={18} />
-                <span>Chat on WhatsApp</span>
-              </a>
             </div>
 
             {/* Decorative circles */}

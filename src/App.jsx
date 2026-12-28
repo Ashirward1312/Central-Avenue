@@ -7,7 +7,6 @@ import FAQ from "./FAQ/FAQ";
 import Amenities from "./Aminities/Aminities";
 import Contact from "./Contact/Contact";
 import Footer from "./Footer/Footer";
-import FloatingSocials from "./components/FloatingSocials";
 import BlockDetail from "./BlockDetail/BlockDetail";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
@@ -32,7 +31,7 @@ const PAGE_META = {
   "/contact": {
     title: "Contact & Enquire — Central Avenue | Kamal Vihar, Raipur",
     description:
-      "Book a site visit or request unit pricing at Central Avenue, Kamal Vihar, Sector 7B, CBD Chowk, Raipur. Call, WhatsApp, or submit an enquiry form.",
+      "Book a site visit or request unit pricing at Central Avenue, Kamal Vihar, Sector 7B, CBD Chowk, Raipur. Submit an enquiry form or email us today.",
   },
 };
 
@@ -87,7 +86,6 @@ function App() {
         <Route path="/block/:id" element={<BlockDetail />} />
       </Routes>
       <Footer />
-      <FloatingSocials />
     </BrowserRouter>
   );
 }

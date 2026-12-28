@@ -188,29 +188,10 @@ export default function BlockDetail() {
 
                 {/* Call To Action */}
                 <div className="bd-hero__actions">
-
                   <a href="#bd-inquire" className="bd-cta-gold">
                     <span>Request Pricing</span>
                     <ChevronRight size={17} aria-hidden="true" />
                   </a>
-
-                  <a
-                    href={`https://wa.me/918720001111?text=${encodeURIComponent(
-                      `Hi, I am interested in Central Avenue ${block.name}. Please share the pricing and property details.`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bd-cta-wa"
-                  >
-                    <MessageCircle size={17} aria-hidden="true" />
-                    <span>WhatsApp</span>
-                  </a>
-
-                  <a href="tel:+917777889762" className="bd-cta-ghost">
-                    <Phone size={16} aria-hidden="true" />
-                    <span>Call Now</span>
-                  </a>
-
                 </div>
 
                 <p className="bd-hero__trust">
@@ -483,7 +464,7 @@ export default function BlockDetail() {
             <div className="bd-inquire__info">
               <div className="bd-section-label bd-section-label--light">
                 <Award size={14} />
-                <span>Official Sales Desk · Mahesh Ventures</span>
+                <span>Official Sales Desk · Central Avenue</span>
               </div>
 
               <h2 className="bd-h2 bd-h2--light">
@@ -499,8 +480,8 @@ export default function BlockDetail() {
                 <div className="bd-meta-item">
                   <ShieldCheck size={17} className="bd-meta-item__icon" />
                   <div>
-                    <div className="bd-meta-item__label">Official Marketed By</div>
-                    <div className="bd-meta-item__value">Mahesh Ventures</div>
+                    <div className="bd-meta-item__label">{block.developerLabel || "Developer"}</div>
+                    <div className="bd-meta-item__value">{block.developer}</div>
                   </div>
                 </div>
                 <div className="bd-meta-item">
@@ -517,22 +498,6 @@ export default function BlockDetail() {
                     <div className="bd-meta-item__value" style={{ fontWeight: 700, color: '#C9A46D' }}>{block.rera}</div>
                   </div>
                 </div>
-              </div>
-
-              <div className="bd-inquire__direct">
-                <a href="tel:+917777889762" className="bd-pill-phone">
-                  <Phone size={15} />
-                  <span>+91 77778 89762</span>
-                </a>
-                <a
-                  href={`https://wa.me/918720001111?text=Hi%2C%20I%20want%20pricing%20for%20Central%20Avenue%20${block.name}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="bd-pill-wa"
-                >
-                  <MessageCircle size={15} />
-                  <span>WhatsApp Sales Desk</span>
-                </a>
               </div>
             </div>
 

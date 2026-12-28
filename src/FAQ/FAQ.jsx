@@ -25,7 +25,7 @@ const FAQS = [
   },
   {
     q: "How can I check unit availability, pricing, or book a site visit?",
-    a: "You can reach out directly through our Contact page, send us a quick WhatsApp enquiry, or call +91 77778 89762 / +91 87200 01111 (Mon–Sat, 9:30 AM–6:30 PM) to schedule a guided site visit and get current unit availability.",
+    a: "You can reach out directly through our Contact page or email us at Centralavenue637@gmail.com (Mon–Sat, 9:30 AM–6:30 PM) to schedule a guided site visit and get current unit availability.",
   },
 ];
 
