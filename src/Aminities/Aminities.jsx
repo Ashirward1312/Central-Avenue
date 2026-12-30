@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import imgBuilding from "../Images/hero2.webp";
-import imgParking  from "../Images/parking.webp";
-import imgFood     from "../Images/foodcourt.webp";
-import imgTarget   from "../Images/office.webp";
+import imgParking from "../Images/parking.webp";
+import imgFood from "../Images/foodcourt.webp";
+import imgTarget from "../Images/office.webp";
 
 import {
   ShieldCheck,
@@ -313,7 +313,7 @@ export default function Amenities() {
               ))}
             </div>
 
-           
+
           </div>
         </div>
 
@@ -345,20 +345,21 @@ export default function Amenities() {
       <style>{`
         /* ── TOKENS ── */
         .am {
-          --navy:   #0D1520;
-          --navy2:  #162030;
-          --gold:   #A87952;
-          --goldL:  #C9A45C;
-          --goldG:  linear-gradient(135deg, #B58D56 0%, #8F613B 100%);
-          --bg:     #F4F1E9;
+          --navy:   #373C44;
+          --navy2:  #231F1C;
+          --gold:   #D96B27;
+          --goldL:  #E07A38;
+          --goldG:  linear-gradient(135deg, #E07A38 0%, #C05617 100%);
+          --bg:     #F6EFE6;
           --bgW:    #FFFFFF;
-          --text:   #4A4A4A;
-          --border: rgba(0,0,0,0.08);
+          --text:   #5E5850;
+          --border: #EAE0D2;
 
           background: var(--bg);
           padding: clamp(124px, 13vw, 148px) 0 96px;
           overflow: hidden;
           position: relative;
+          font-family: var(--font-body);
         }
 
         /* faint dot-grid background */
@@ -393,26 +394,30 @@ export default function Amenities() {
         }
         .am__kLine { width: 40px; height: 1px; background: var(--gold); }
         .am__kText {
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-body);
           font-size: 10px; font-weight: 800;
           letter-spacing: .18em; text-transform: uppercase;
           color: var(--gold);
         }
 
         .am__h2 {
-          font-family: 'Poppins', sans-serif;
-          font-size: clamp(32px, 4.2vw, 54px);
-          font-weight: 600; line-height: 1.08;
+          font-family: "NEW ACADEMY", var(--font-head);
+          font-size: clamp(30px, 4vw, 50px);
+          font-weight: 600; line-height: 1.15;
+          letter-spacing: -0.01em;
+          word-spacing: -0.06em;
           color: var(--navy); text-transform: uppercase; margin: 0;
         }
         .am__h3 {
-          font-family: 'Poppins', sans-serif;
-          font-size: clamp(34px, 4.6vw, 60px);
-          font-weight: 400; 
-          color: var(--gold); margin: -4px 0 0; line-height: 1.08;
+          font-family: "NEW ACADEMY", var(--font-head);
+          font-size: clamp(32px, 4.4vw, 56px);
+          letter-spacing: -0.01em;
+          word-spacing: -0.06em;
+          font-weight: 600;
+          color: var(--gold); margin: 4px 0 0; line-height: 1.12;
         }
         .am__headerPara {
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-body);
           font-size: 15px; line-height: 1.85;
           color: var(--text); margin: 16px auto 0;
           max-width: 65ch;
@@ -478,7 +483,7 @@ export default function Amenities() {
           flex: 1; min-width: 0;
         }
         .am__tabBtnLabel {
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-body);
           font-size: 11.5px; font-weight: 700;
           color: rgba(255,255,255,.75);
           line-height: 1.2;
@@ -487,7 +492,7 @@ export default function Amenities() {
         .am__tabBtn.is-active .am__tabBtnLabel { color: #fff; }
 
         .am__tabBtnSub {
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-body);
           font-size: 11px;
           color: rgba(255,255,255,.38);
           transition: color .22s;
@@ -551,7 +556,7 @@ export default function Amenities() {
           border-radius: 999px;
           background: rgba(255,255,255,0.92);
           backdrop-filter: blur(8px);
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-body);
           font-size: 10px; font-weight: 800; letter-spacing: .12em;
           color: var(--navy);
           box-shadow: 0 4px 16px rgba(0,0,0,0.12);
@@ -560,7 +565,7 @@ export default function Amenities() {
         .am__panelTagline {
           position: absolute; bottom: 0; left: 0; right: 0;
           padding: 20px 24px;
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-body);
           font-size: clamp(15px, 1.6vw, 19px);
           
           font-weight: 500;
@@ -607,20 +612,22 @@ export default function Amenities() {
           flex-shrink: 0;
         }
         .am__panelHeadSup {
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-body);
           font-size: 9px; font-weight: 800; letter-spacing: .16em;
           color: var(--gold); text-transform: uppercase;
           margin-bottom: 4px;
         }
         .am__panelHeadTitle {
-          font-family: 'Poppins', sans-serif;
-          font-size: clamp(26px, 2.8vw, 36px);
-          font-weight: 600; line-height: 1.05;
+          font-family: "NEW ACADEMY", var(--font-head);
+          font-size: clamp(24px, 2.6vw, 34px);
+          font-weight: 600; line-height: 1.15;
+          letter-spacing: -0.01em;
+          word-spacing: -0.06em;
           color: var(--navy);
         }
 
         .am__panelIntro {
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-body);
           font-size: 14.5px; line-height: 1.80;
           color: #555;
           border-left: 3px solid rgba(168,121,82,0.40);
@@ -657,12 +664,12 @@ export default function Amenities() {
         }
         .am__featCopy { display: flex; flex-direction: column; gap: 4px; }
         .am__featTitle {
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-body);
           font-size: 10.5px; font-weight: 800; letter-spacing: .04em;
           color: var(--navy);
         }
         .am__featText {
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-body);
           font-size: 12.5px; line-height: 1.55;
           color: rgba(0,0,0,0.55);
         }
@@ -679,7 +686,7 @@ export default function Amenities() {
           border-radius: 999px;
           border: 1px solid rgba(0,0,0,0.09);
           background: rgba(0,0,0,0.02);
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-body);
           font-size: 12.5px;
           color: rgba(0,0,0,0.64);
         }
@@ -694,7 +701,7 @@ export default function Amenities() {
           display: inline-flex; align-items: center; gap: 8px;
           padding: 13px 22px;
           border-radius: 10px;
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-body);
           font-size: 10px; font-weight: 800; letter-spacing: .12em;
           text-decoration: none; white-space: nowrap;
           transition: transform .2s, box-shadow .2s, background .2s;
@@ -735,19 +742,21 @@ export default function Amenities() {
         }
         .am__bandLeft { flex: 1; min-width: 0; }
         .am__bandSup {
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-body);
           font-size: 9px; font-weight: 800; letter-spacing: .18em;
           color: var(--goldL); margin-bottom: 10px;
         }
         .am__bandTitle {
-          font-family: 'Poppins', sans-serif;
-          font-size: clamp(24px, 2.6vw, 34px);
-          font-weight: 600; line-height: 1.1;
+          font-family: "NEW ACADEMY", var(--font-head);
+          font-size: clamp(22px, 2.4vw, 32px);
+          font-weight: 600; line-height: 1.2;
+          letter-spacing: -0.01em;
+          word-spacing: -0.06em;
           color: #fff; margin-bottom: 10px;
         }
         .am__bandTitle span { color: var(--goldL); }
         .am__bandSub {
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-body);
           font-size: 14px; line-height: 1.75;
           color: rgba(255,255,255,0.65);
           max-width: 66ch;
@@ -758,7 +767,7 @@ export default function Amenities() {
           border-radius: 12px;
           background: var(--goldG);
           color: #fff;
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-body);
           font-size: 10px; font-weight: 800; letter-spacing: .14em;
           text-decoration: none; white-space: nowrap;
           box-shadow: 0 12px 28px rgba(143,97,59,0.28);
@@ -773,8 +782,9 @@ export default function Amenities() {
           gap: 14px;
         }
         .am__planCard {
-          background: var(--navy);
-          border: 1px solid rgba(201,164,92,0.28);
+          background: #FFFFFF;
+          border: 1px solid #EAE0D2;
+          border-top: 3px solid #D96B27;
           border-radius: 14px;
           padding: 18px 14px;
           text-align: center;
@@ -782,22 +792,27 @@ export default function Amenities() {
           flex-direction: column;
           justify-content: center;
           gap: 6px;
-          box-shadow: 0 10px 26px rgba(13,21,32,0.08);
+          box-shadow: 0 8px 22px rgba(35,31,28,0.05);
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .am__planCard:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 12px 26px rgba(217,107,39,0.10);
         }
         .am__planNum {
-          font-family: 'Poppins', sans-serif;
-          font-size: 16px;
-          font-weight: 800;
-          letter-spacing: 0.06em;
-          color: var(--goldL);
+          font-family: var(--font-body);
+          font-size: 17px;
+          font-weight: 700;
+          letter-spacing: 0.04em;
+          color: #D96B27;
         }
         .am__planSub {
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-body);
           font-size: 10px;
           font-weight: 600;
           letter-spacing: 0.08em;
           line-height: 1.45;
-          color: rgba(255,255,255,0.78);
+          color: #5E5850;
         }
 
         /* ── RESPONSIVE ── */

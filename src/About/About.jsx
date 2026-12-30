@@ -11,9 +11,9 @@ const FEATURES = [
 
 const STATS = [
   { num: "7,470", label: "sq. m. Combined Built-up Area", sub: "Total built-up area" },
-  { num: "159", label: "Business Units",  sub: "Retail, showroom & office" },
-  { num: "01",   label: "Prime Address",   sub: "Kamal Vihar, Raipur" },
-  { num: "Now",  label: "Possession Ready",sub: "Move in immediately" },
+  { num: "159", label: "Business Units", sub: "Retail, showroom & office" },
+  { num: "01", label: "Prime Address", sub: "Kamal Vihar, Raipur" },
+  { num: "Now", label: "Possession Ready", sub: "Move in immediately" },
 ];
 
 export default function About() {

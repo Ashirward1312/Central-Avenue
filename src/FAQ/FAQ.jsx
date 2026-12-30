@@ -108,11 +108,11 @@ export default function FAQ() {
 
       <style>{`
         .faq {
-          background: #0B121B;
+          background: #F6EFE6;
           padding: 88px 0 96px;
           position: relative;
           overflow: hidden;
-          border-top: 1px solid rgba(201, 164, 92, 0.18);
+          border-top: 1px solid #EAE0D2;
         }
 
         .faq__inner {
@@ -135,36 +135,38 @@ export default function FAQ() {
 
         .faq__kickerLine {
           width: 36px;
-          height: 1.5px;
-          background: #C9A45C;
+          height: 2px;
+          background: #D96B27;
         }
 
         .faq__kickerText {
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-body);
           font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.22em;
-          color: #C9A45C;
+          color: #D96B27;
         }
 
         .faq__h2 {
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-head);
           font-size: clamp(30px, 4vw, 46px);
           font-weight: 700;
-          color: #F5F1EB;
+          letter-spacing: -0.01em;
+          word-spacing: -0.06em;
+          color: #373C44;
           line-height: 1.15;
           margin-bottom: 14px;
         }
 
         .faq__h2 span {
-          color: #C9A45C;
+          color: #D96B27;
         }
 
         .faq__sub {
-          font-family: 'Poppins', sans-serif;
-          font-size: 14.5px;
+          font-family: var(--font-body);
+          font-size: 15px;
           line-height: 1.75;
-          color: rgba(245, 241, 235, 0.65);
+          color: #5E5850;
           max-width: 58ch;
           margin: 0 auto;
         }
@@ -176,15 +178,16 @@ export default function FAQ() {
         }
 
         .faq__item {
-          background: rgba(255, 255, 255, 0.03);
-          border: 1px solid rgba(255, 255, 255, 0.09);
+          background: #FFFFFF;
+          border: 1px solid #E5DDD2;
           border-radius: 14px;
-          transition: border-color 0.25s ease, background 0.25s ease;
+          transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
         }
 
         .faq__item--open {
-          background: rgba(201, 164, 92, 0.06);
-          border-color: rgba(201, 164, 92, 0.38);
+          background: #FFFFFF;
+          border-color: #D96B27;
+          box-shadow: 0 10px 28px rgba(217, 107, 39, 0.08);
         }
 
         .faq__question {
@@ -210,9 +213,9 @@ export default function FAQ() {
           width: 34px;
           height: 34px;
           border-radius: 9px;
-          background: rgba(201, 164, 92, 0.12);
-          border: 1px solid rgba(201, 164, 92, 0.25);
-          color: #C9A45C;
+          background: rgba(217, 107, 39, 0.10);
+          border: 1px solid rgba(217, 107, 39, 0.22);
+          color: #D96B27;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -220,15 +223,15 @@ export default function FAQ() {
         }
 
         .faq__qText {
-          font-family: 'Poppins', sans-serif;
-          font-size: 15px;
+          font-family: var(--font-body);
+          font-size: 15.5px;
           font-weight: 600;
-          color: #F5F1EB;
+          color: #373C44;
           line-height: 1.45;
         }
 
         .faq__chevron {
-          color: #C9A45C;
+          color: #D96B27;
           flex-shrink: 0;
           transition: transform 0.25s ease;
         }
@@ -239,13 +242,14 @@ export default function FAQ() {
 
         .faq__answerWrap {
           padding: 0 22px 20px 70px;
+          animation: fadeIn 0.25s ease;
         }
 
         .faq__answer {
-          font-family: 'Poppins', sans-serif;
-          font-size: 14px;
+          font-family: var(--font-body);
+          font-size: 14.5px;
           line-height: 1.75;
-          color: rgba(245, 241, 235, 0.72);
+          color: #5E5850;
           margin: 0;
         }
 
@@ -253,8 +257,8 @@ export default function FAQ() {
           margin-top: 36px;
           padding: 26px 28px;
           border-radius: 16px;
-          background: rgba(255, 255, 255, 0.04);
-          border: 1px solid rgba(201, 164, 92, 0.24);
+          background: #FFFFFF;
+          border: 1px solid #E5DDD2;
           display: flex;
           align-items: center;
           justify-content: space-between;
@@ -263,16 +267,16 @@ export default function FAQ() {
         }
 
         .faq__ctaTitle {
-          font-family: 'Poppins', sans-serif;
-          font-size: 16px;
-          font-weight: 600;
-          color: #F5F1EB;
+          font-family: var(--font-body);
+          font-size: 17px;
+          font-weight: 700;
+          color: #373C44;
         }
 
         .faq__ctaSub {
-          font-family: 'Poppins', sans-serif;
-          font-size: 13px;
-          color: rgba(245, 241, 235, 0.62);
+          font-family: var(--font-body);
+          font-size: 13.5px;
+          color: #5E5850;
           margin-top: 4px;
         }
 
@@ -282,21 +286,22 @@ export default function FAQ() {
           gap: 8px;
           padding: 13px 22px;
           border-radius: 10px;
-          background: linear-gradient(135deg, #B58D56, #8F613B);
+          background: #D96B27;
           color: #fff;
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-body);
           font-size: 12px;
           font-weight: 600;
           letter-spacing: 0.08em;
           text-transform: uppercase;
           text-decoration: none;
           white-space: nowrap;
-          transition: transform 0.2s ease, box-shadow 0.2s ease;
+          transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .faq__ctaBtn:hover {
+          background: #C05617;
           transform: translateY(-2px);
-          box-shadow: 0 12px 24px rgba(181, 141, 86, 0.28);
+          box-shadow: 0 10px 22px rgba(217, 107, 39, 0.25);
         }
 
         @media (max-width: 640px) {

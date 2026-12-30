@@ -19,63 +19,31 @@ export default function Footer() {
     e.preventDefault();
 
     if (location.pathname === "/") {
-      const hero = document.getElementById("home");
-
-      if (hero) {
-        hero.scrollIntoView({ behavior: "smooth" });
-      } else {
-        window.scrollTo({
-          top: 0,
-          left: 0,
-          behavior: "smooth",
-        });
-      }
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "smooth",
+      });
     } else {
       navigate("/");
-
       setTimeout(() => {
         window.scrollTo({
           top: 0,
           left: 0,
           behavior: "smooth",
         });
-      }, 50);
+      }, 100);
     }
   };
 
-  const handleFooterLink = (n) => (e) => {
-    if (n.to === "/" && !n.hash) {
+  const handleFooterLink = (item) => (e) => {
+    if (item.to === "/") {
       handleFooterHome(e);
       return;
     }
 
-    if (n.hash) {
+    if (location.pathname === item.to) {
       e.preventDefault();
-
-      if (location.pathname === "/") {
-        const el = document.getElementById(n.hash);
-
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth" });
-        }
-      } else {
-        navigate("/");
-
-        setTimeout(() => {
-          const el = document.getElementById(n.hash);
-
-          if (el) {
-            el.scrollIntoView({ behavior: "smooth" });
-          }
-        }, 80);
-      }
-
-      return;
-    }
-
-    if (location.pathname === n.to) {
-      e.preventDefault();
-
       window.scrollTo({
         top: 0,
         left: 0,
@@ -88,117 +56,100 @@ export default function Footer() {
     <footer className="ft">
       <div className="ft__inner">
 
-        {/* TOP ROW */}
+        {/* TOP FOOTER */}
         <div className="ft__top">
 
-          {/* Logo and Description */}
+          {/* BRAND */}
           <div className="ft__brand">
             <Link
               to="/"
               onClick={handleFooterHome}
               className="ft__logo"
+              aria-label="Central Avenue Home"
             >
               <img
                 src={logoImg}
                 alt="Central Avenue"
-                style={{ height: "52px", width: "auto", objectFit: "contain", display: "block" }}
               />
             </Link>
 
             <p className="ft__tagline">
               A premium commercial destination in Kamal Vihar,
-              Raipur — offering commercial spaces for cafés &amp;
+              Raipur — offering commercial spaces for cafés &
               restaurants, gyms, salons, retail shops and corporate
               offices. Possession ready.
             </p>
 
-            <div className="ft__socials">
-              <a
-                href="https://www.instagram.com/centralavenue.raipur?knvt=Y2c1ZnZza3o5c3o4"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                title="Follow on Instagram"
-                className="ft__socialBtn"
-              >
-                <FaInstagram size={17} />
-              </a>
-            </div>
+            <a
+              href="https://www.instagram.com/centralavenue.raipur?knvt=Y2c1ZnZza3o5c3o4"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Central Avenue Instagram"
+              className="ft__socialBtn"
+            >
+              <FaInstagram size={19} />
+              <span>Follow us on Instagram</span>
+            </a>
           </div>
 
-          {/* Quick Links */}
+          {/* QUICK LINKS */}
           <div className="ft__col">
-            <div className="ft__colTitle">Quick Links</div>
+            <h3 className="ft__colTitle">Quick Links</h3>
 
-            <nav className="ft__nav">
-              {NAV.map((n) => (
+            <nav className="ft__nav" aria-label="Footer navigation">
+              {NAV.map((item) => (
                 <Link
-                  key={n.label}
-                  to={n.to}
-                  onClick={handleFooterLink(n)}
+                  key={item.label}
+                  to={item.to}
+                  onClick={handleFooterLink(item)}
                   className="ft__navLink"
                 >
-                  {n.label}
+                  {item.label}
                 </Link>
               ))}
             </nav>
           </div>
 
-          {/* Contact */}
+          {/* CONTACT */}
           <div className="ft__col">
-            <div className="ft__colTitle">Contact Us</div>
+            <h3 className="ft__colTitle">Contact Us</h3>
 
             <div className="ft__contact">
 
-              {/* Email */}
-              <div className="ft__contactRow">
-                <Mail
-                  size={14}
-                  strokeWidth={1.6}
-                  className="ft__contactIco"
-                  style={{
-                    flexShrink: 0,
-                    marginTop: "4px",
-                  }}
-                />
+              {/* EMAIL */}
+              <a
+                href="mailto:Centralavenue637@gmail.com"
+                className="ft__contactItem"
+              >
+                <span className="ft__contactIcon">
+                  <Mail size={18} strokeWidth={1.6} />
+                </span>
 
-                <div
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "4px",
-                  }}
-                >
-                  <a
-                    href="mailto:Centralavenue637@gmail.com"
-                    className="ft__contactLink"
-                  >
+                <span className="ft__contactContent">
+                  <span className="ft__contactLabel">Email Us</span>
+                  <span className="ft__contactValue">
                     Centralavenue637@gmail.com
-                  </a>
-                </div>
-              </div>
+                  </span>
+                </span>
+              </a>
 
-              {/* Address */}
+              {/* ADDRESS */}
               <a
                 href="https://maps.google.com/?q=Central+Avenue,+Kamal+Vihar,+Sector+7B,+CBD+Chowk,+Raipur,+Chhattisgarh+492001"
                 target="_blank"
-                rel="noreferrer"
-                className="ft__contactRow ft__contactLink"
-                style={{ textDecoration: "none" }}
+                rel="noopener noreferrer"
+                className="ft__contactItem ft__address"
               >
-                <MapPin
-                  size={14}
-                  strokeWidth={1.6}
-                  className="ft__contactIco"
-                  style={{
-                    flexShrink: 0,
-                    marginTop: "2px",
-                  }}
-                />
+                <span className="ft__contactIcon">
+                  <MapPin size={18} strokeWidth={1.6} />
+                </span>
 
-                <span>
-                  Central Avenue, Kamal Vihar, Sector 7B, CBD Chowk,
-                  Raipur, Chhattisgarh 492001
+                <span className="ft__contactContent">
+                  <span className="ft__contactLabel">Visit Us</span>
+                  <span className="ft__contactValue">
+                    Central Avenue, Kamal Vihar, Sector 7B,
+                    CBD Chowk, Raipur, Chhattisgarh 492001
+                  </span>
                 </span>
               </a>
 
@@ -210,241 +161,227 @@ export default function Footer() {
         {/* DIVIDER */}
         <div className="ft__divider" />
 
-        {/* BOTTOM ROW */}
+        {/* BOTTOM FOOTER */}
         <div className="ft__bottom">
-
-          {/* Copyright & RERA */}
           <span className="ft__copy">
             © {year} Central Avenue. All rights reserved.
           </span>
 
-          {/* Developer Credit */}
           <span className="ft__copy ft__copy--right">
             Designed &amp; Developed With Care By{" "}
-
             <a
               href="https://spadvertising.in/"
               target="_blank"
               rel="noopener noreferrer"
-              style={{
-                color: "inherit",
-                textDecoration: "none",
-                fontWeight: "600",
-                transition: "color 0.3s ease",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = "#C9A46D";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = "inherit";
-              }}
             >
               SP Advertising
             </a>
           </span>
-
         </div>
 
       </div>
 
       <style>{`
+
+        /* =====================================
+           CENTRAL AVENUE — PREMIUM FOOTER
+        ===================================== */
+
         .ft {
-          background: #0B121B;
+          --ft-orange: #D96B27;
+          --ft-bg: #292521;
+          --ft-text: #FFFFFF;
+
           position: relative;
+          background: var(--ft-bg);
+          color: var(--ft-text);
           overflow: hidden;
+          font-family: "Product Sans", sans-serif;
+          font-weight: 400;
         }
 
-        /* Subtle grid overlay like hero */
+        .ft * {
+          box-sizing: border-box;
+        }
+
+        /* TOP ACCENT */
         .ft::before {
           content: "";
           position: absolute;
-          inset: 0;
-          background-image:
-            linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-          background-size: 50px 50px;
-          pointer-events: none;
-          opacity: 0.5;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 3px;
+          background: linear-gradient(
+            90deg,
+            transparent,
+            #D96B27,
+            #F0A36E,
+            #D96B27,
+            transparent
+          );
         }
 
-        /* Gold top accent line */
-        .ft::after {
-          content: "";
-          position: absolute;
-          top: 0; left: 0; right: 0;
-          height: 2px;
-          background: linear-gradient(90deg, transparent, #C9A45C, #8F613B, transparent);
-        }
-
+        /* CONTAINER */
         .ft__inner {
           position: relative;
-          z-index: 2;
-          max-width: 1180px;
+          z-index: 1;
+          max-width: 1240px;
           margin: 0 auto;
-          padding: 60px 24px 28px;
+          padding: 66px 32px 28px;
         }
 
-        /* TOP ROW */
+        /* TOP GRID */
         .ft__top {
           display: grid;
-          grid-template-columns: 1.4fr 1fr 1.6fr;
-          gap: 48px;
-          align-items: flex-start;
+          grid-template-columns: 1.35fr 0.75fr 1.25fr;
+          gap: 65px;
+          align-items: start;
         }
 
         /* BRAND */
-        .ft__brand { display: flex; flex-direction: column; gap: 18px; }
+        .ft__brand {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 22px;
+        }
 
         .ft__logo {
           display: inline-flex;
           align-items: center;
-          gap: 10px;
           text-decoration: none;
         }
 
-        .ft__logoMark {
-          display: flex;
-          flex-direction: column;
-          gap: 3px;
-          padding: 6px;
-          border: 1px solid rgba(201,164,92,0.35);
-          border-radius: 6px;
-        }
-        .ft__bar {
-          border-radius: 999px;
-          background: linear-gradient(90deg, #B58D56, #8F613B);
-        }
-        .ft__bar--a { width: 22px; height: 2.5px; }
-        .ft__bar--b { width: 16px; height: 2.5px; }
-        .ft__bar--c { width: 10px; height: 2.5px; }
-
-        .ft__logoText { display: flex; flex-direction: column; }
-        .ft__logoName {
-          font-family: 'Poppins', sans-serif;
-          font-size: 22px;
-          font-weight: 600;
-          color: #fff;
-          line-height: 1;
-        }
-        .ft__logoSub {
-          font-family: 'Poppins', sans-serif;
-          font-size: 8px;
-          font-weight: 700;
-          letter-spacing: 0.22em;
-          color: #C9A45C;
-          text-transform: uppercase;
+        .ft__logo img {
+          display: block;
+          width: auto;
+          height: 58px;
+          max-width: 100%;
+          object-fit: contain;
         }
 
         .ft__tagline {
-          font-family: 'Poppins', sans-serif;
-          font-size: 13.5px;
-          line-height: 1.7;
-          color: rgba(255,255,255,0.52);
-          max-width: 30ch;
+          max-width: 350px;
           margin: 0;
+          color: rgba(255,255,255,0.68);
+          font-family: "Product Sans", sans-serif;
+          font-size: 14px;
+          line-height: 1.85;
+          font-weight: 400;
         }
 
-        .ft__socials {
-          display: flex;
-          gap: 10px;
-        }
+        /* INSTAGRAM */
         .ft__socialBtn {
-          width: 36px; height: 36px;
-          border-radius: 10px;
-          border: 1px solid rgba(255,255,255,0.10);
-          background: rgba(255,255,255,0.04);
-          color: rgba(255,255,255,0.65);
-          display: flex; align-items: center; justify-content: center;
+          display: inline-flex;
+          align-items: center;
+          gap: 11px;
+          padding: 10px 15px;
+          border: 1px solid rgba(217,107,39,0.42);
+          border-radius: 6px;
+          background: rgba(217,107,39,0.09);
+          color: #E99A68;
+          font-family: "Product Sans", sans-serif;
+          font-size: 13px;
           text-decoration: none;
-          transition: border-color .18s, background .18s, color .18s, transform .18s;
-        }
-        .ft__socialBtn:hover {
-          border-color: rgba(201,164,92,0.50);
-          background: rgba(201,164,92,0.12);
-          color: #C9A45C;
-          transform: translateY(-2px);
         }
 
-        /* COLUMN */
-        .ft__col { display: flex; flex-direction: column; gap: 14px; }
+        /* COLUMNS */
+        .ft__col {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 22px;
+        }
 
         .ft__colTitle {
-          font-family: 'Poppins', sans-serif;
-          font-size: 9px;
-          font-weight: 800;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          color: #C9A45C;
-          padding-bottom: 10px;
-          border-bottom: 1px solid rgba(201,164,92,0.20);
+          position: relative;
+          margin: 0;
+          padding-bottom: 13px;
+          width: 100%;
+          color: #F0A36E;
+          font-family: "Product Sans", sans-serif;
+          font-size: 15px;
+          font-weight: 700;
+          letter-spacing: 0.04em;
+          border-bottom: 1px solid rgba(255,255,255,0.12);
         }
 
-        /* NAV */
-        .ft__nav { display: flex; flex-direction: column; gap: 10px; }
-        .ft__navLink {
-          font-family: 'Poppins', sans-serif;
-          font-size: 14px;
-          color: rgba(255,255,255,0.60);
-          text-decoration: none;
-          transition: color .18s, padding-left .18s;
-          display: inline-block;
+        /* NAVIGATION */
+        .ft__nav {
+          display: flex;
+          flex-direction: column;
+          gap: 15px;
         }
-        .ft__navLink:hover {
-          color: #C9A45C;
-          padding-left: 4px;
+
+        .ft__navLink {
+          color: rgba(255,255,255,0.72);
+          font-family: "Product Sans", sans-serif;
+          font-size: 14px;
+          font-weight: 400;
+          text-decoration: none;
         }
 
         /* CONTACT */
-        .ft__contact { display: flex; flex-direction: column; gap: 12px; }
-        .ft__contactRow {
+        .ft__contact {
           display: flex;
-          gap: 10px;
-          align-items: flex-start;
-          font-family: 'Poppins', sans-serif;
-          font-size: 13.5px;
-          color: rgba(255,255,255,0.60);
-          line-height: 1.6;
+          flex-direction: column;
+          gap: 24px;
+          width: 100%;
         }
-        .ft__contactLink {
+
+        .ft__contactItem {
+          display: flex;
+          align-items: flex-start;
+          gap: 13px;
+          width: 100%;
           color: inherit;
           text-decoration: none;
-          transition: color .18s;
         }
-        .ft__contactLink:hover, a.ft__contactRow:hover { color: #C9A45C; }
-        .ft__contactIco {
-          color: #C9A45C;
-          margin-top: 2px;
+
+        .ft__contactIcon {
+          width: 38px;
+          height: 38px;
           flex-shrink: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 7px;
+          background: rgba(217,107,39,0.13);
+          border: 1px solid rgba(217,107,39,0.28);
+          color: #E99A68;
+        }
+
+        .ft__contactContent {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          min-width: 0;
+        }
+
+        .ft__contactLabel {
+          color: #E99A68;
+          font-family: "Product Sans", sans-serif;
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+        }
+
+        .ft__contactValue {
+          color: rgba(255,255,255,0.75);
+          font-family: "Product Sans", sans-serif;
+          font-size: 14px;
+          line-height: 1.7;
+          overflow-wrap: anywhere;
         }
 
         /* DIVIDER */
         .ft__divider {
-          margin: 40px 0 20px;
+          width: 100%;
           height: 1px;
-          background: rgba(255,255,255,0.08);
-        }
-
-        /* RERA BADGE & STRIP */
-        .ft__reraBadge {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          background: rgba(201,164,92,0.12);
-          border: 1px solid rgba(201,164,92,0.28);
-          padding: 5px 10px;
-          border-radius: 6px;
-          font-family: 'Poppins', sans-serif;
-          font-size: 11.5px;
-          width: fit-content;
-        }
-        .ft__reraLabel {
-          color: rgba(255,255,255,0.7);
-          font-weight: 500;
-        }
-        .ft__reraVal {
-          color: #F5D38A;
-          font-weight: 700;
-          letter-spacing: 0.04em;
+          margin: 48px 0 23px;
+          background: rgba(255,255,255,0.13);
         }
 
         /* BOTTOM */
@@ -453,28 +390,97 @@ export default function Footer() {
           justify-content: space-between;
           align-items: center;
           flex-wrap: wrap;
-          gap: 8px;
-        }
-        .ft__copy {
-          font-family: 'Poppins', sans-serif;
-          font-size: 12px;
-          color: rgba(255,255,255,0.38);
+          gap: 12px;
         }
 
-        /* Responsive */
-        @media (max-width: 860px) {
+        .ft__copy {
+          color: rgba(255,255,255,0.48);
+          font-family: "Product Sans", sans-serif;
+          font-size: 12.5px;
+          line-height: 1.6;
+        }
+
+        .ft__copy a {
+          color: #E99A68;
+          font-family: "Product Sans", sans-serif;
+          font-weight: 600;
+          text-decoration: none;
+        }
+
+        /* ACCESSIBILITY */
+        .ft a:focus-visible {
+          outline: 2px solid #E99A68;
+          outline-offset: 4px;
+        }
+
+        /* TABLET */
+        @media (max-width: 900px) {
+          .ft__inner {
+            padding: 55px 26px 25px;
+          }
+
           .ft__top {
             grid-template-columns: 1fr 1fr;
-            gap: 32px;
+            gap: 42px;
           }
+
           .ft__brand {
             grid-column: 1 / -1;
           }
+
+          .ft__tagline {
+            max-width: 460px;
+          }
         }
-        @media (max-width: 540px) {
-          .ft__top { grid-template-columns: 1fr; }
-          .ft__bottom { flex-direction: column; align-items: flex-start; gap: 6px; }
+
+        /* MOBILE */
+        @media (max-width: 600px) {
+          .ft__inner {
+            padding: 45px 21px 23px;
+          }
+
+          .ft__top {
+            grid-template-columns: 1fr;
+            gap: 38px;
+          }
+
+          .ft__brand {
+            grid-column: auto;
+            gap: 18px;
+          }
+
+          .ft__logo img {
+            height: 51px;
+          }
+
+          .ft__tagline {
+            font-size: 13.5px;
+            max-width: 100%;
+          }
+
+          .ft__col {
+            gap: 18px;
+          }
+
+          .ft__contact {
+            gap: 20px;
+          }
+
+          .ft__divider {
+            margin: 35px 0 20px;
+          }
+
+          .ft__bottom {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 9px;
+          }
+
+          .ft__copy {
+            font-size: 12px;
+          }
         }
+
       `}</style>
     </footer>
   );

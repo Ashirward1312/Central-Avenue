@@ -138,7 +138,7 @@ export default function CustomSelect({
           border-radius: 8px;
           background: transparent;
           color: #0F172A;
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-body);
           font-size: 13.5px;
           font-weight: 500;
           text-align: left;

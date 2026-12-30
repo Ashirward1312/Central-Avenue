@@ -20,7 +20,7 @@ const CONTACT = {
     "Central Avenue, Kamal Vihar, Sector 7B, CBD Chowk, Raipur, Chhattisgarh 492001",
   hours: "Monday–Saturday: 9:30 AM–6:30 PM",
   mapEmbedSrc:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d56650.60292679285!2d81.62569485010785!3d21.197106900000016!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a28dd0063b1d8e5%3A0x80466aaac4a8af40!2sCentral%20Avenue!5e1!3m2!1sen!2sin!4v1797924548285!5m2!1sen!2sin",
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d113257.65624890671!2d81.55505877770106!3d21.253821175587017!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a28dd0063b1d8e5%3A0x80466aaac4a8af40!2sCentral%20Avenue!5e1!3m2!1sen!2sau!4v1798448459328!5m2!1sen!2sau",
 };
 
 export default function Contact() {
@@ -77,7 +77,7 @@ export default function Contact() {
   return (
     <section id="contact" className="cp">
       <div className="cp__container">
-        
+
         {/* HEADER SECTION */}
         <div className="cp__header">
           <div className="cp__kicker">
@@ -94,7 +94,7 @@ export default function Contact() {
         </div>
 
         <div className="cp__layout">
-          
+
           {/* LEFT SIDE - CONTACT DETAILS (DARK THEME) */}
           <div className="cp__infoPanel">
             <div className="cp__infoContent">
@@ -136,7 +136,7 @@ export default function Contact() {
           {/* RIGHT SIDE - FORM (LIGHT THEME) */}
           <div className="cp__formPanel">
             <form className="cp__form" onSubmit={onSubmit} noValidate>
-              
+
               <div className="cp__formGrid">
                 <div className="cp__field">
                   <label htmlFor="name" className="cp__label">Full Name</label>
@@ -245,17 +245,17 @@ export default function Contact() {
            CONTACT SECTION - PREMIUM DESIGN
         ======================================= */
         .cp {
-          --navy: #0F172A;
-          --gold: #A87952;
-          --goldL: #C9A45C;
-          --goldGrad: linear-gradient(135deg, #B58D56, #8F613B);
-          --bg: #F8F9FA;
-          --text: #475569;
-          --border: #E2E8F0;
+          --navy: #373C44;
+          --gold: #D96B27;
+          --goldL: #E07A38;
+          --goldGrad: linear-gradient(135deg, #E07A38, #C05617);
+          --bg: #F6EFE6;
+          --text: #5E5850;
+          --border: #E5DDD2;
 
           background-color: var(--bg);
           padding: 140px 0 100px;
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-body);
           position: relative;
           overflow: hidden;
         }
@@ -290,10 +290,13 @@ export default function Contact() {
         }
 
         .cp__h2 {
-          font-size: clamp(36px, 4.5vw, 56px);
+          font-family: var(--font-head);
+          font-size: clamp(32px, 4.2vw, 52px);
           font-weight: 700;
+          letter-spacing: -0.01em;
+          word-spacing: -0.06em;
           color: var(--navy);
-          line-height: 1.1;
+          line-height: 1.15;
           margin-bottom: 16px;
         }
         .cp__h2 span { color: var(--gold); }
@@ -319,7 +322,7 @@ export default function Contact() {
         /* --- LEFT PANEL (DARK) --- */
         .cp__infoPanel {
           flex: 0 0 420px;
-          background: var(--navy);
+          background: #231F1C;
           color: #fff;
           padding: 48px 40px;
           display: flex;
@@ -500,7 +503,7 @@ export default function Contact() {
           padding: 16px;
           border: 1px solid var(--border);
           border-radius: 12px;
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-body);
           font-size: 14px;
           color: var(--navy);
           background: #fff;
@@ -550,7 +553,7 @@ export default function Contact() {
           color: #fff;
           border: none;
           border-radius: 12px;
-          font-family: 'Poppins', sans-serif;
+          font-family: var(--font-body);
           font-size: 14px;
           font-weight: 600;
           cursor: pointer;

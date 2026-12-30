@@ -135,16 +135,17 @@ export default function Header() {
 
           <span
             style={{
-              fontSize: "10px",
+              fontFamily: "var(--font-body)",
+              fontSize: "11px",
               fontWeight: 800,
               letterSpacing: "2px",
               lineHeight: 1.2,
               textTransform: "uppercase",
-              color: "inherit",
               whiteSpace: "nowrap",
             }}
           >
-            CENTRAL AVENUE
+            <span style={{ color: "#FFFFFF" }}>CENTRAL </span>
+            <span style={{ color: "#E07A38" }}>AVENUE</span>
           </span>
         </Link>
 
@@ -186,9 +187,8 @@ export default function Header() {
                   <Link
                     key={b.id}
                     to={b.to}
-                    className={`ca-dropdown-item ${
-                      currentPath === b.to ? "active" : ""
-                    }`}
+                    className={`ca-dropdown-item ${currentPath === b.to ? "active" : ""
+                      }`}
                     onClick={(e) => {
                       e.preventDefault();
                       handleBlockSelect(b.to);
@@ -214,9 +214,8 @@ export default function Header() {
 
           <Link
             to="/amenities"
-            className={`ca-nav__link${
-              currentPath === "/amenities" ? " active" : ""
-            }`}
+            className={`ca-nav__link${currentPath === "/amenities" ? " active" : ""
+              }`}
             onClick={handleNavClick("/amenities")}
           >
             Amenities
@@ -224,9 +223,8 @@ export default function Header() {
 
           <Link
             to="/about"
-            className={`ca-nav__link${
-              currentPath === "/about" ? " active" : ""
-            }`}
+            className={`ca-nav__link${currentPath === "/about" ? " active" : ""
+              }`}
             onClick={handleNavClick("/about")}
           >
             About
@@ -234,9 +232,8 @@ export default function Header() {
 
           <Link
             to="/contact"
-            className={`ca-nav__link${
-              currentPath === "/contact" ? " active" : ""
-            }`}
+            className={`ca-nav__link${currentPath === "/contact" ? " active" : ""
+              }`}
             onClick={handleNavClick("/contact")}
           >
             Contact
@@ -285,9 +282,8 @@ export default function Header() {
         <div className="ca-mobile-menu">
           <Link
             to="/"
-            className={`ca-mobile-menu__link${
-              currentPath === "/" ? " active" : ""
-            }`}
+            className={`ca-mobile-menu__link${currentPath === "/" ? " active" : ""
+              }`}
             onClick={handleHomeClick}
           >
             Home
@@ -296,9 +292,8 @@ export default function Header() {
           {/* MOBILE BLOCKS */}
           <div className="ca-mobile-blocks">
             <button
-              className={`ca-mobile-blocks__toggle ${
-                mobileBlocksOpen || isBlockActive ? "active" : ""
-              }`}
+              className={`ca-mobile-blocks__toggle ${mobileBlocksOpen || isBlockActive ? "active" : ""
+                }`}
               onClick={() => setMobileBlocksOpen((o) => !o)}
             >
               <div
@@ -314,9 +309,8 @@ export default function Header() {
 
               <ChevronDown
                 size={16}
-                className={`ca-dropdown-arrow ${
-                  mobileBlocksOpen ? "open" : ""
-                }`}
+                className={`ca-dropdown-arrow ${mobileBlocksOpen ? "open" : ""
+                  }`}
               />
             </button>
 
@@ -326,9 +320,8 @@ export default function Header() {
                   <Link
                     key={b.id}
                     to={b.to}
-                    className={`ca-mobile-blocks__item ${
-                      currentPath === b.to ? "active" : ""
-                    }`}
+                    className={`ca-mobile-blocks__item ${currentPath === b.to ? "active" : ""
+                      }`}
                     onClick={(e) => {
                       e.preventDefault();
                       handleBlockSelect(b.to);
@@ -354,9 +347,8 @@ export default function Header() {
 
           <Link
             to="/amenities"
-            className={`ca-mobile-menu__link${
-              currentPath === "/amenities" ? " active" : ""
-            }`}
+            className={`ca-mobile-menu__link${currentPath === "/amenities" ? " active" : ""
+              }`}
             onClick={handleNavClick("/amenities")}
           >
             Amenities
@@ -364,9 +356,8 @@ export default function Header() {
 
           <Link
             to="/about"
-            className={`ca-mobile-menu__link${
-              currentPath === "/about" ? " active" : ""
-            }`}
+            className={`ca-mobile-menu__link${currentPath === "/about" ? " active" : ""
+              }`}
             onClick={handleNavClick("/about")}
           >
             About
@@ -374,9 +365,8 @@ export default function Header() {
 
           <Link
             to="/contact"
-            className={`ca-mobile-menu__link${
-              currentPath === "/contact" ? " active" : ""
-            }`}
+            className={`ca-mobile-menu__link${currentPath === "/contact" ? " active" : ""
+              }`}
             onClick={handleNavClick("/contact")}
           >
             Contact

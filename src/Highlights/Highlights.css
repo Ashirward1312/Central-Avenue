@@ -1,0 +1,680 @@
+/* =========================================================
+   CENTRAL AVENUE — HIGHLIGHTS SECTION
+   Palette: Orange (#D96B27) · Cream (#F6EFE6) · White (#FFFFFF) · Dark Grey (#373C44)
+   Typography: Headings -> NEW ACADEMY | Body & UI -> Product Sans
+========================================================= */
+
+/* ─── SECTION SHELL ─── */
+.hl {
+  background: #F6EFE6;
+  padding: 84px 0 96px;
+  overflow-x: clip;
+  font-family: 'Product Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.hl__inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+/* ─── SECTION BADGE ─── */
+.hl__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.hl__badgeLine {
+  flex: 0 0 44px;
+  height: 1.5px;
+  background: #D96B27;
+}
+
+.hl__badgeText {
+  font-family: 'Product Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #D96B27;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ─── ALTERNATING BLOCKS ─── */
+.hl__block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: center;
+  background: #FFFFFF;
+  border: 1px solid #EAE0D2;
+  border-radius: 12px;
+  padding: 36px;
+  box-shadow: 0 6px 24px rgba(55, 60, 68, 0.05);
+}
+
+.hl__block--imageRight {
+  direction: ltr;
+}
+
+.hl__block--imageLeft {
+  direction: ltr;
+}
+
+.hl__block--dark {
+  background: #FFFFFF;
+  border: 1px solid #EAE0D2;
+}
+
+/* ─── IMAGE PRESENTATION ─── */
+.hl__imgWrap {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  background: #EAE0D2;
+}
+
+.hl__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hl__imgWrap:hover .hl__img {
+  transform: scale(1.03);
+}
+
+.hl__imgOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 58%, rgba(55, 60, 68, 0.28) 100%);
+  pointer-events: none;
+}
+
+.hl__imgOverlay--dark {
+  background: linear-gradient(180deg, transparent 58%, rgba(55, 60, 68, 0.30) 100%);
+}
+
+.hl__imgChip {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.95);
+  font-family: 'Product Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #373C44;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.hl__imgChip--gold {
+  background: #D96B27;
+  color: #FFFFFF;
+}
+
+/* ─── CONTENT COLUMN ─── */
+.hl__content {
+  padding: 4px 8px;
+}
+
+.hl__block--dark .hl__content {
+  padding: 4px 8px;
+}
+
+/* ─── KICKER ─── */
+.hl__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-family: 'Product Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #D96B27;
+  text-transform: uppercase;
+}
+
+.hl__kicker--gold {
+  color: #D96B27;
+}
+
+.hl__kickerIco {
+  flex-shrink: 0;
+}
+
+/* ─── HEADINGS (NEW ACADEMY) ─── */
+.hl__h2 {
+  font-family: 'NEW ACADEMY', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  word-spacing: -0.06em;
+  color: #373C44;
+  margin: 0 0 14px;
+}
+
+.hl__h2 span {
+  color: #D96B27;
+}
+
+.hl__h2--light,
+.hl__h2--dark {
+  color: #373C44;
+}
+
+.hl__h2--light span {
+  color: #D96B27;
+}
+
+/* ─── PARAGRAPHS (Product Sans) ─── */
+.hl__para {
+  font-family: 'Product Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #5E5850;
+  margin: 0 0 20px;
+  max-width: 52ch;
+}
+
+.hl__para--light {
+  color: #5E5850;
+}
+
+/* ─── CHECKLIST ─── */
+.hl__list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+  margin: 0 0 24px;
+  padding: 0;
+}
+
+.hl__listItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: 'Product Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #373C44;
+  line-height: 1.45;
+}
+
+.hl__listIco {
+  color: #D96B27;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ─── CTA BUTTONS ─── */
+.hl__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  background: #D96B27;
+  color: #FFFFFF;
+  font-family: 'Product Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.hl__cta:hover {
+  background: #C05617;
+  transform: translateY(-2px);
+}
+
+/* ─── LOCATION BADGE ─── */
+.hl__locationBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: #F6EFE6;
+  border: 1px solid #EAE0D2;
+  color: #373C44;
+  font-family: 'Product Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.hl__locationBadge svg {
+  color: #D96B27;
+}
+
+/* ─── PARKING GRID ─── */
+.hl__parkingGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.hl__parkCard {
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid #EAE0D2;
+  background: #F6EFE6;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.hl__parkCard:hover {
+  border-color: #D96B27;
+  background: #FFFFFF;
+}
+
+.hl__parkCardTitle {
+  font-family: 'Product Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #373C44;
+  margin-bottom: 4px;
+}
+
+.hl__parkCardSub {
+  font-family: 'Product Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  color: #5E5850;
+  line-height: 1.5;
+}
+
+/* ─── TARGET AUDIENCE SECTION ─── */
+.hl__targetSection {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  background: #FFFFFF;
+  border: 1px solid #EAE0D2;
+  border-radius: 12px;
+  padding: 36px;
+  box-shadow: 0 6px 24px rgba(55, 60, 68, 0.05);
+}
+
+.hl__targetTop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.hl__targetImgWrap {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  background: #EAE0D2;
+}
+
+.hl__targetImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hl__targetImgWrap:hover .hl__targetImg {
+  transform: scale(1.03);
+}
+
+.hl__targetImgOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 58%, rgba(55, 60, 68, 0.22) 100%);
+  pointer-events: none;
+}
+
+.hl__targetGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.hl__targetCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 18px;
+  border-radius: 8px;
+  border: 1px solid #EAE0D2;
+  background: #F6EFE6;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.hl__targetCard:hover {
+  transform: translateY(-3px);
+  border-color: #D96B27;
+  background: #FFFFFF;
+}
+
+.hl__targetIcoWrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: rgba(217, 107, 39, 0.10);
+  border: 1px solid rgba(217, 107, 39, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #D96B27;
+  flex-shrink: 0;
+}
+
+.hl__targetBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hl__targetTitle {
+  font-family: 'Product Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #373C44;
+  line-height: 1.35;
+}
+
+.hl__targetText {
+  font-family: 'Product Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13.5px;
+  color: #5E5850;
+  line-height: 1.6;
+}
+
+.hl__targetCta {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hl__ctaGold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  background: #D96B27;
+  color: #FFFFFF;
+  font-family: 'Product Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.hl__ctaGold:hover {
+  background: #C05617;
+  transform: translateY(-2px);
+}
+
+.hl__ctaOutline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border: 1.5px solid #373C44;
+  color: #373C44;
+  background: transparent;
+  font-family: 'Product Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.hl__ctaOutline:hover {
+  background: #373C44;
+  color: #FFFFFF;
+}
+
+/* ─── STATS STRIP BETWEEN CARDS (REFINED EDITORIAL BAND) ─── */
+.hl__statsBand {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-top: -16px;
+  margin-bottom: -16px;
+  background: #FFFFFF;
+  border-top: 1px solid #EAE0D2;
+  border-bottom: 1px solid #EAE0D2;
+  border-radius: 0;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+  box-shadow: 0 4px 20px rgba(55, 60, 68, 0.03);
+}
+
+.hl__statsGrid {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.hl__statsItem {
+  padding: 36px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-right: 1px solid #EAE0D2;
+  transition: background-color 0.25s ease;
+}
+
+.hl__statsItem:last-child {
+  border-right: none;
+}
+
+.hl__statsItem:hover {
+  background: #FAF6F0;
+}
+
+.hl__statsIconWrap {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(217, 107, 39, 0.28);
+  border-radius: 50%;
+  background: #FAF6F0;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.hl__statsIcon {
+  color: #D96B27;
+  transition: color 0.25s ease;
+}
+
+.hl__statsItem:hover .hl__statsIconWrap {
+  background: #D96B27;
+  border-color: #D96B27;
+  transform: translateY(-2px);
+}
+
+.hl__statsItem:hover .hl__statsIcon {
+  color: #FFFFFF;
+}
+
+.hl__statsNum {
+  font-family: var(--font-head);
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #050200;
+  margin-bottom: 6px;
+}
+
+.hl__statsLabel {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #373C44;
+  letter-spacing: 0.01em;
+}
+
+/* ─── RESPONSIVE: TABLET ─── */
+@media (max-width: 1024px) {
+  .hl__block,
+  .hl__targetTop {
+    gap: 32px;
+    padding: 28px;
+  }
+
+  .hl__targetSection {
+    padding: 28px;
+  }
+
+  .hl__targetGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ─── RESPONSIVE: MOBILE (STACK IMAGE ABOVE TEXT) ─── */
+@media (max-width: 860px) {
+  .hl__statsBand {
+    padding: 0 10px;
+    margin-top: -8px;
+    margin-bottom: -8px;
+  }
+
+  .hl__statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hl__statsItem {
+    padding: 22px 10px;
+    border-right: 1px solid #EAE0D2;
+  }
+
+  .hl__statsItem:nth-child(2) {
+    border-right: none;
+  }
+
+  .hl__statsItem:nth-child(-n + 2) {
+    border-bottom: 1px solid #EAE0D2;
+  }
+  .hl {
+    padding: 64px 0 76px;
+  }
+
+  .hl__inner {
+    gap: 40px;
+  }
+
+  .hl__block,
+  .hl__targetTop {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 22px 18px;
+  }
+
+  .hl__targetSection {
+    padding: 22px 18px;
+  }
+
+  /* Ensure image always stacks above text on mobile */
+  .hl__block > div:has(.hl__imgWrap),
+  .hl__targetTop > div:has(.hl__targetImgWrap) {
+    order: -1;
+  }
+
+  .hl__list,
+  .hl__parkingGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hl__targetGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .hl__para {
+    font-size: 15px;
+  }
+}
+/* =========================================
+   CENTRAL AVENUE — CUSTOM FONT LOADING
+========================================= */
+
+@font-face {
+  font-family: "NEW ACADEMY";
+  src: url("/fonts/NEW%20ACADEMY.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Product Sans";
+  src: url("/fonts/ProductSans-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.hl {
+  background: #F6EFE6;
+  padding: 84px 0 96px;
+  overflow-x: clip;
+  font-family: "Product Sans", sans-serif;
+}
+
+/* Default font for all Highlights content */
+.hl * {
+  font-family: "Product Sans", sans-serif;
+}
+
+/* All headings use NEW ACADEMY */
+.hl h1,
+.hl h2,
+.hl h3,
+.hl h4,
+.hl h5,
+.hl h6,
+.hl .hl__h2 {
+  font-family: var(--font-head);
+  letter-spacing: -0.01em;
+  word-spacing: -0.06em;
+}
+
+.hl__h2 span {
+  font-family: var(--font-head);
+  color: #D96B27;
+}
